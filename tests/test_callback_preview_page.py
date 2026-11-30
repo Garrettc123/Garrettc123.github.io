@@ -13,6 +13,17 @@ class PreviewPageContract(unittest.TestCase):
         self.assertNotIn('fetch(',page)
         self.assertNotIn('localStorage',page)
         self.assertNotIn('XMLHttpRequest',page)
+    def test_public_homepage_exposes_private_preview(self):
+        homepage=(ROOT/"index.html").read_text()
+        overview=(ROOT/"overview.html").read_text()
+        self.assertIn("/callback-preview.html",homepage)
+        self.assertIn("/callback-preview.html",overview)
+
+    def test_contractor_paid_scope_is_not_500_rows(self):
+        page=(ROOT/"dfw-trades.html").read_text()
+        self.assertIn("up to 50 records.",page)
+        self.assertNotIn("up to 500 records",page)
+
     def test_existing_offer_links_to_preview(self):
         page=(ROOT/"dfw-trades.html").read_text()
         self.assertIn('/callback-preview.html',page)
