@@ -45,7 +45,7 @@ User-agent: PerplexityBot
 Allow: /
 
 User-agent: YouBot
-Disallow: /
+Allow: /
 
 User-agent: Diffbot
 Disallow: /
@@ -63,13 +63,13 @@ User-agent: cohere-ai
 Disallow: /
 
 User-agent: DuckAssistBot
-Disallow: /
+Allow: /
 
 User-agent: MistralAI-User
-Disallow: /
+Allow: /
 
 User-agent: Mistral-Search
-Disallow: /
+Allow: /
 
 User-agent: Timpibot
 Disallow: /
