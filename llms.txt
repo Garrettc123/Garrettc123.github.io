@@ -1,0 +1,35 @@
+# Garcar Enterprise LLC
+
+> Garcar Enterprise is a Texas-based business offering evidence-based lead follow-up reviews and separately scoped business automation, AI agent workflows, and integration engineering. A code repository or demonstration is not evidence of a live customer deployment.
+
+## Current defined offer
+- Lead Follow-Up Review: $497 one time, subject to agreed suitability and written scope.
+- Input: one recent, authorized, usable lead export from a customer's existing system; standard scope up to 50 records.
+- Deliverables: prioritized callback/review spreadsheet, concise summary, and written follow-up recommendations.
+- Target: 48 hours after secure receipt of approved usable data, not automatically from checkout.
+- Missing contact or activity records are labeled unknown; they are not proof of an unanswered call.
+- No CRM migration, outbound lead contact, guaranteed additional sales, or guaranteed revenue is included.
+- Overview: https://garrettc123.github.io/
+- Blank browser-only lead list preview: https://garrettc123.github.io/callback-preview.html
+
+## Optional implementation
+- Callback Clock: separately scoped $2,500 one-time installation, subject to CRM compatibility, access approval, and written agreement.
+- A verified prior $497 review purchase may be credited toward the installation under agreed terms.
+- Review and installation are not recurring subscriptions.
+- Scope for DFW contractors: https://garrettc123.github.io/dfw-trades.html
+
+## Custom engineering
+- AI agent workflows, API integrations, and operational automation are considered by written scope and custom quote.
+- Authorization, governance, testing and customer approval define what may execute; public code does not imply production certification.
+- Buyer information: https://garrettc123.github.io/services.html
+
+## Privacy and contact
+- Do not send raw customer lead lists, login credentials, or private records by email or general inquiry forms.
+- Secure transfer arrangements are agreed separately.
+- Contact: gwc2780@gmail.com
+- Public site: https://garrettc123.github.io/
+- Sitemap: https://garrettc123.github.io/sitemap.xml
+
+## Transparency
+- No claim of guaranteed conversion improvements, measured revenue recovery, SOC 2 certification, or a specific client count is made here.
+- Availability, payment, implementation timing, and fulfillment must be confirmed before purchase or execution.
