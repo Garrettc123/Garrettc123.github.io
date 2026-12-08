@@ -88,6 +88,7 @@ try{state={...state,...JSON.parse(localStorage.getItem(KEY)||"{}")};}catch{canSa
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));canSave=true;}catch{canSave=false;}};
 const q=new URLSearchParams(location.search), session=q.get("paid");
 if(session&&/^cs_live_[A-Za-z0-9]{20,}$/.test(session)){ if(state.session!==session){state.session=session;state.paidUntil=Date.now()+DAYS*864e5;} save(); }
+const ref=q.get("ref"); if(ref&&/^[A-Za-z0-9_-]{1,40}$/.test(ref)){state.ref=ref;save();} // which campaign sent this visitor; passed to Stripe only
 const isPaid=()=>state.paidUntil>Date.now();
 
 const thisMonth=today.slice(0,7), [ty,tm]=thisMonth.split("-").map(Number);
@@ -141,10 +142,10 @@ $("fit").checked=state.fit;$("months").checked=state.months;
 $("fit").onchange=e=>{state.fit=e.target.checked;if(!state.fit)$("results").hidden=true,state.ran=false;save();};
 $("months").onchange=e=>{state.months=e.target.checked;save();};
 $("add").onclick=()=>{state.invoices.push({contractor:"",job:"",amount:"",workMonth:"",number:""});stale();drawInvoices();$(`c${state.invoices.length-1}`).focus();};
-$("clear").onclick=()=>{const {session,paidUntil}=state;state={...blank(),session,paidUntil};save();$("fit").checked=$("months").checked=false;$("csv").value="";$("msg").textContent="Cleared from this browser.";$("err").textContent="";$("results").hidden=true;drawInvoices();};
+$("clear").onclick=()=>{const {session,paidUntil,ref}=state;state={...blank(),session,paidUntil,ref};save();$("fit").checked=$("months").checked=false;$("csv").value="";$("msg").textContent="Cleared from this browser.";$("err").textContent="";$("results").hidden=true;drawInvoices();};
 $("csv").onchange=async e=>{const f=e.target.files[0];$("err").textContent=$("msg").textContent="";if(!f)return;try{if(f.size>2e6)throw new Error("That file is over 2 MB.");const r=readAging(await f.text());if(r.invoices.length>300)throw new Error("That file has more than 300 unpaid invoices. Split it up.");state.invoices=r.invoices;stale();drawInvoices();$("msg").textContent=`${r.invoices.length} unpaid invoices loaded.`+(r.credits?` ${r.credits} credit(s) left out: lower the matching invoice amounts yourself.`:"")+(r.skipped?` ${r.skipped} row(s) could not be read: add them by hand.`:"");}catch(x){$("err").textContent=x.message;}};
 $("run").onclick=run;
-if(CHECKOUT_URL)$("pay").href=CHECKOUT_URL;else{$("pay").hidden=true;$("paynote").textContent="Checkout is not open yet.";}
+if(CHECKOUT_URL)$("pay").href=CHECKOUT_URL+(state.ref?"?client_reference_id="+state.ref:"");else{$("pay").hidden=true;$("paynote").textContent="Checkout is not open yet.";}
 $("pay").onclick=e=>{if(!ready())e.preventDefault();else{save();if(!canSave){e.preventDefault();$("perr").textContent="This browser is blocking saved data, so your invoices would be lost at checkout. Turn off private browsing and try again.";}}};
 $("print-btn").onclick=()=>{if(!ready())return;$("print").replaceChildren(...jobs.filter(j=>j.open.length).flatMap(j=>{const d=D(j);return[letter(j,d.owner,d.ownerAddress),letter(j,d.gcName,d.gcAddress)];}));window.print();};
 $("log").onclick=()=>{if(!ready())return;const c=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return`"${s.replaceAll('"','""')}"`;};const rows=[["Mail by","Job","Send to","Address","Amount","Date mailed","Certified mail number"]];for(const j of jobs.filter(x=>x.open.length)){const d=D(j);for(const p of[[d.owner,d.ownerAddress],[d.gcName,d.gcAddress]])rows.push([j.next.mailBy,j.job,...p,j.total.toFixed(2),"",""]);}
