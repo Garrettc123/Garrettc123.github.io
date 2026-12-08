@@ -66,6 +66,11 @@ body{font-size:17px}.hero-band .inner{max-width:58rem;padding:2rem 1.15rem}.hero
 <p id="perr" class="err" role="alert"></p>
 </section>
 
+<section id="dates"><h2>Never miss the 15th</h2>
+<p>Free calendar for private commercial jobs: a reminder one week before each notice date, and one on the day. No email address needed.</p>
+<p><a class="cta" href="/texas-lien-notice-dates.ics" download>Add the dates to my calendar</a></p>
+<div class="table-wrap"><table><thead><tr><th>Unpaid work done in</th><th>Mail the notice by</th></tr></thead><tbody id="dates-body"></tbody></table></div></section>
+
 <h2>The rule this uses</h2>
 <p>For work under a contractor or sub on a private commercial job, the notice must be sent by the 15th day of the third month after the month of the work (<a href="https://statutes.capitol.texas.gov/Docs/PR/htm/PR.53.htm">Texas Property Code §53.056</a>). September work means December 15. The notice wording follows the form in that section.</p>
 <p>The lien affidavit is a separate, later filing with the county clerk (§53.052). This tool shows an estimated date for it but does not prepare it.</p>
@@ -94,6 +99,8 @@ const isPaid=()=>state.paidUntil>Date.now();
 const thisMonth=today.slice(0,7), [ty,tm]=thisMonth.split("-").map(Number);
 for(const back of [3,2]){const w=new Date(Date.UTC(ty,tm-1-back,1)).toISOString().slice(0,7),d=deadlineFor(w,today);
  if(d.days>=0&&d.status!=="late"){$("hook").textContent=`Not paid for ${month(w)} work? Mail the notice by ${day(d.mailBy)}. Check every unpaid invoice free. Print the notices for $79.`;break;}}
+
+$("dates-body").append(...Array.from({length:12},(_,i)=>{const w=new Date(Date.UTC(ty,tm-4+i,1)).toISOString().slice(0,7);return [w,deadlineFor(w,today)];}).filter(([,d])=>d.status!=="late").map(([w,d])=>el("tr",{},el("td",{textContent:month(w)}),el("td",{textContent:day(d.mailBy)}))));
 
 function field(label,obj,k,type="text",onchange,id){
  const input=el("input",{type,value:obj[k]??"",id}); if(type==="number"){input.min="0.01";input.step="0.01";input.inputMode="decimal";} if(type==="month"){input.max=thisMonth;input.placeholder="2026-09";}

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import {fifteenthAfter,mailBy,deadlineFor,readAging,groupJobs,parseMoney,parseMonth} from "../lien-notice-core.mjs";
 test("statutory months, including year rollover",()=>{
  assert.equal(fifteenthAfter("2026-09",3),"2026-12-15");
@@ -32,4 +33,11 @@ test("late amounts stay out of the notice total",()=>{
 test("money and dates reject junk",()=>{
  assert.equal(parseMoney("(1,200.50)"),-1200.5);assert.ok(Number.isNaN(parseMoney("n/a")));
  assert.equal(parseMonth("02/30/2026"),null);assert.equal(parseMonth("9/1/26"),"2026-09");
+});
+test("published calendar matches the date engine",()=>{
+ const ics=readFileSync(new URL("../texas-lien-notice-dates.ics",import.meta.url),"utf8");
+ const due=[...ics.matchAll(/UID:lien-(\d{4}-\d{2})-due@[\s\S]*?DTSTART;VALUE=DATE:(\d{8})/g)];
+ assert.equal(due.length,13);
+ for(const [,w,d] of due)assert.equal(d,deadlineFor(w,"2026-12-08").mailBy.replaceAll("-",""));
+ assert.ok(ics.split("\r\n").every(l=>l.length<=75));
 });
