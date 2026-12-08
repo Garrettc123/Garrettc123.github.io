@@ -56,11 +56,11 @@ body{font-size:17px}.hero-band .inner{max-width:58rem;padding:2rem 1.15rem}.hero
 <h2>3. Your company</h2>
 <div class="grid" id="me"></div>
 <h2>4. Print and mail</h2>
-<p>You get one notice addressed to the owner and one to the original contractor for each job above, plus a certified-mail log.</p>
+<p>You get one notice addressed to the owner and one to the original contractor for each job you ticked, plus a certified-mail log.</p>
 <div id="sample"></div>
 <div class="price" id="buy"><p><strong>$79</strong> one time. Every notice you need for 35 days, on this device.</p>
 <p><a class="cta" id="pay" href="#">Pay $79 and print my notices</a></p>
-<p class="muted" id="paynote">After paying, Stripe brings you back here with your invoices still loaded. Stay in this same browser.</p></div>
+<p class="muted" id="paynote">After paying, Stripe brings you back here with your invoices still loaded. Stay in this same browser. You will need the owner and contractor mailing addresses to print. You can add them before or after paying.</p></div>
 <div id="paid" hidden><p><strong>Paid. Your notices are ready.</strong></p><button type="button" id="print-btn">Print or save as PDF</button> <button type="button" class="quiet" id="log">Download mailing log</button>
 <ol><li>Check every name, address and amount.</li><li>Send each notice by certified mail, or a traceable service that confirms receipt.</li><li>Keep the receipts. They prove the mailing date.</li></ol></div>
 <p id="perr" class="err" role="alert"></p>
@@ -117,18 +117,20 @@ function drawInvoices(){
  $("checkbox").hidden=!state.invoices.length;
 }
 const D=j=>state.details[j.id]??={gcName:j.contractor};
+const picked=j=>j.open.length>0&&(D(j).send??j.next.status==="now"), chosen=()=>jobs.filter(picked);
 const ME=[["name","Your company name"],["person","Contact person"],["address","Mailing address"],["work","Type of labor or materials"]];
 function drawResults(){
  jobs=groupJobs(state.invoices,today); const open=jobs.filter(j=>j.open.length), due=open.filter(j=>j.next.status==="now");
  $("summary").textContent=open.length?`${money(open.reduce((s,j)=>s+j.total,0))} across ${open.length} job${open.length>1?"s":""} can still get a notice on time. ${due.length} need${due.length===1?"s":""} mailing within 10 days.`:"None of these invoices is inside the notice window. Talk to a construction attorney about what is left.";
  $("jobs").replaceChildren(...jobs.map((j,i)=>{const c=el("div",{className:"job"},el("h3",{textContent:j.job}),el("p",{textContent:`Owed by ${j.contractor}`}));
   if(j.next){const n=j.next;c.append(el("p",{},el("span",{className:"tag "+n.status,textContent:`Mail by ${day(n.mailBy)}`})),el("p",{textContent:`${money(j.total)} for ${[...new Set(j.open.map(x=>x.workMonth))].sort().map(month).join(", ")}.`}),el("p",{className:"muted",textContent:`Estimated lien affidavit date if ${month(j.lastMonth)} was your last month on the job: ${day(j.fileBy)}.`}));
-   const d=D(j),r=drawSample; c.append(el("div",{className:"grid"},field("Property owner",d,"owner","text",r,`o${i}`),field("Owner mailing address",d,"ownerAddress","text",r,`oa${i}`),field("Original (general) contractor",d,"gcName","text",r,`g${i}`),field("Original contractor mailing address",d,"gcAddress","text",r,`ga${i}`)),el("p",{className:"muted",textContent:"The county appraisal district website lists the property owner."}));}
+   const d=D(j),r=drawSample; const box=el("input",{type:"checkbox",checked:picked(j),id:`s${i}`}), info=el("div",{hidden:!picked(j)}); box.onchange=()=>{d.send=box.checked;info.hidden=!box.checked;save();gate();drawSample();}; c.append(el("label",{className:"check",htmlFor:`s${i}`},box,el("span",{textContent:n.status==="now"?"Prepare a notice for this job":"Prepare a notice for this job now. It is not due yet."}))); info.append(el("div",{className:"grid"},field("Property owner",d,"owner","text",r,`o${i}`),field("Owner mailing address",d,"ownerAddress","text",r,`oa${i}`),field("Original (general) contractor",d,"gcName","text",r,`g${i}`),field("Original contractor mailing address",d,"gcAddress","text",r,`ga${i}`)),el("p",{className:"muted",textContent:"The county appraisal district website lists the property owner."})); c.append(info);}
   for(const x of j.late)c.append(el("p",{},el("span",{className:"tag late",textContent:"Past the date"}),` ${money(x.amount)} for ${month(x.workMonth)} work was due ${day(x.deadline)}. Left out of the notice. Ask an attorney.`));
   return c;}));
  $("me").replaceChildren(...ME.map(([k,l])=>field(l,state.me,k,"text",drawSample,`me-${k}`)));
- $("results").hidden=false; $("buy").hidden=isPaid()||!open.length; $("paid").hidden=!isPaid()||!open.length; drawSample();
+ $("results").hidden=false; gate(); drawSample();
 }
+function gate(){const none=!chosen().length;$("buy").hidden=isPaid()||none;$("paid").hidden=!isPaid()||none;$("perr").textContent=none&&jobs.some(j=>j.open.length)?"Tick a job above to prepare its notice.":"";}
 function letter(j,to,addr){
  const d=D(j),line=(a,b)=>el("p",{},el("strong",{textContent:a+": "}),b||"________________");
  const hired=j.contractor.toLowerCase()===(d.gcName||"").toLowerCase()?"Same as original contractor":j.contractor;
@@ -137,8 +139,8 @@ function letter(j,to,addr){
  el("p",{textContent:"Unpaid amounts by month of work: "+j.open.map(x=>`${month(x.workMonth)}${x.number?` (invoice ${x.number})`:""} ${money(x.amount)}`).join("; ")}),
  el("p",{},el("br"),state.me.person||"________________"," (Claimant's contact person)",el("br"),state.me.address||"________________"," (Claimant's address)"));
 }
-function drawSample(){const j=jobs.find(x=>x.open.length);if(!j||isPaid()){$("sample").replaceChildren();return;}const l=letter(j,D(j).owner,D(j).ownerAddress);l.classList.add("sample");$("sample").replaceChildren(l);}
-const ready=()=>{const miss=[];for(const [k,l] of ME)if(!state.me[k])miss.push(l);for(const j of jobs.filter(x=>x.open.length)){const d=D(j);if(!d.owner||!d.ownerAddress||!d.gcName||!d.gcAddress)miss.push(`owner and contractor details for ${j.job}`);}$("perr").textContent=miss.length?"Still needed: "+miss.join("; ")+".":"";return!miss.length;};
+function drawSample(){const j=chosen()[0];if(!j||isPaid()){$("sample").replaceChildren();return;}const l=letter(j,D(j).owner,D(j).ownerAddress);l.classList.add("sample");$("sample").replaceChildren(l);}
+const ready=()=>{const miss=[];for(const [k,l] of ME)if(!state.me[k])miss.push(l);for(const j of chosen()){const d=D(j);if(!d.owner||!d.ownerAddress||!d.gcName||!d.gcAddress)miss.push(`owner and contractor details for ${j.job}`);}$("perr").textContent=miss.length?"Still needed: "+miss.join("; ")+".":"";return!miss.length;};
 function run(){
  $("err").textContent=""; const bad=state.invoices.findIndex(v=>!v.contractor||!v.job||!(v.amount>0)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(v.workMonth||"")||v.workMonth>thisMonth);
  const e=!state.fit?"Confirm the three conditions at the top first.":bad>=0?`Invoice ${state.invoices[bad].number||bad+1} needs a contractor, job, amount and a past or current work month.`:!state.months?"Check the month of work on each invoice, then tick the box.":"";
@@ -153,9 +155,11 @@ $("clear").onclick=()=>{const {session,paidUntil,ref}=state;state={...blank(),se
 $("csv").onchange=async e=>{const f=e.target.files[0];$("err").textContent=$("msg").textContent="";if(!f)return;try{if(f.size>2e6)throw new Error("That file is over 2 MB.");const r=readAging(await f.text());if(r.invoices.length>300)throw new Error("That file has more than 300 unpaid invoices. Split it up.");state.invoices=r.invoices;stale();drawInvoices();$("msg").textContent=`${r.invoices.length} unpaid invoices loaded.`+(r.credits?` ${r.credits} credit(s) left out: lower the matching invoice amounts yourself.`:"")+(r.skipped?` ${r.skipped} row(s) could not be read: add them by hand.`:"");}catch(x){$("err").textContent=x.message;}};
 $("run").onclick=run;
 if(CHECKOUT_URL)$("pay").href=CHECKOUT_URL+(state.ref?"?client_reference_id="+state.ref:"");else{$("pay").hidden=true;$("paynote").textContent="Checkout is not open yet.";}
-$("pay").onclick=e=>{if(!ready())e.preventDefault();else{save();if(!canSave){e.preventDefault();$("perr").textContent="This browser is blocking saved data, so your invoices would be lost at checkout. Turn off private browsing and try again.";}}};
-$("print-btn").onclick=()=>{if(!ready())return;$("print").replaceChildren(...jobs.filter(j=>j.open.length).flatMap(j=>{const d=D(j);return[letter(j,d.owner,d.ownerAddress),letter(j,d.gcName,d.gcAddress)];}));window.print();};
-$("log").onclick=()=>{if(!ready())return;const c=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return`"${s.replaceAll('"','""')}"`;};const rows=[["Mail by","Job","Send to","Address","Amount","Date mailed","Certified mail number"]];for(const j of jobs.filter(x=>x.open.length)){const d=D(j);for(const p of[[d.owner,d.ownerAddress],[d.gcName,d.gcAddress]])rows.push([j.next.mailBy,j.job,...p,j.total.toFixed(2),"",""]);}
+$("pay").onclick=e=>{{save();if(!canSave){e.preventDefault();$("perr").textContent="This browser is blocking saved data, so your invoices would be lost at checkout. Turn off private browsing and try again.";}}};
+const dateNow=()=>{const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dateNow()!==today)location.reload();});
+$("print-btn").onclick=()=>{if(dateNow()!==today){location.reload();return;}if(!ready())return;$("print").replaceChildren(...chosen().flatMap(j=>{const d=D(j);return[letter(j,d.owner,d.ownerAddress),letter(j,d.gcName,d.gcAddress)];}));window.print();};
+$("log").onclick=()=>{if(!ready())return;const c=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return`"${s.replaceAll('"','""')}"`;};const rows=[["Mail by","Job","Send to","Address","Amount","Date mailed","Certified mail number"]];for(const j of chosen()){const d=D(j);for(const p of[[d.owner,d.ownerAddress],[d.gcName,d.gcAddress]])rows.push([j.next.mailBy,j.job,...p,j.total.toFixed(2),"",""]);}
  const a=el("a",{href:URL.createObjectURL(new Blob([rows.map(r=>r.map(c).join(",")).join("\r\n")],{type:"text/csv"})),download:"lien-notice-mailing-log.csv"});a.click();};
 drawInvoices(); if(state.ran&&state.fit&&state.months)drawResults(); if(isPaid()){if(session&&!state.invoices.length)$("msg").textContent="Payment received. Add your invoices to print notices.";else if(session)$("paid").scrollIntoView();}
 </script>
