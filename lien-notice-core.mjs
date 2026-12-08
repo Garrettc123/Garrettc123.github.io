@@ -67,7 +67,8 @@ export function parseMonth(s) {
 }
 
 const NAMES = {
-  amount: ["open balance", "balance due", "amount due", "outstanding", "balance", "amount", "total"],
+  amount: ["open balance", "balance due", "amount due", "outstanding", "balance", "unpaid amount", "unpaid", "amount"],
+  type: ["transaction type", "type"],
   work: ["work month", "month of work", "service date", "work date"],
   date: ["invoice date", "date"],
   customer: ["customer full name", "customer", "client", "general contractor", "contractor", "name"],
@@ -85,7 +86,7 @@ export function readAging(text) {
     if (c.amount >= 0 && (c.date >= 0 || c.work >= 0)) { at = i; col = c; }
   }
   if (at < 0) throw new Error("No date and amount columns found. Export the A/R Aging DETAIL report as CSV, or type the invoices in below.");
-  const out = { invoices: [], credits: 0, skipped: 0 };
+  const out = { invoices: [], credits: 0, skipped: 0, checkAmounts: rows[at][col.amount].toLowerCase() === "amount" };
   for (const r of rows.slice(at + 1)) {
     const get = k => col[k] >= 0 ? (r[col[k]] || "") : "";
     const amount = parseMoney(get("amount"));
@@ -97,6 +98,7 @@ export function readAging(text) {
     if (Number.isNaN(amount)) { out.skipped++; continue; }
     if (amount < 0) { out.credits++; continue; }
     if (amount === 0) continue;
+    if (get("type") && !/^invoice$/i.test(get("type"))) { out.skipped++; continue; }
     const [gc, ...rest] = get("customer").split(":");
     out.invoices.push({ contractor: gc.trim(), job: get("job") || rest.join(":").trim(), number: get("number"), amount, workMonth: service || billed, estimated: !service });
   }

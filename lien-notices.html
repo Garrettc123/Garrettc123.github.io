@@ -80,7 +80,7 @@ body{font-size:17px}.hero-band .inner{max-width:58rem;padding:2rem 1.15rem}.hero
 <div id="print"></div>
 <script type="module">
 import {readAging,groupJobs,deadlineFor} from "./lien-notice-core.mjs";
-const CHECKOUT_URL=""; // Set to the approved live Stripe payment link.
+const CHECKOUT_URL="https://buy.stripe.com/5kQ3cv3IF7Kibj55pF43S2E";
 const $=id=>document.getElementById(id), KEY="garcar-lien-v1", DAYS=35;
 const now=new Date(), today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
@@ -90,7 +90,7 @@ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(t
 const blank=()=>({invoices:[],details:{},me:{},fit:false,months:false,ran:false,paidUntil:0});
 let state=blank(), jobs=[], canSave=true;
 try{state={...state,...JSON.parse(localStorage.getItem(KEY)||"{}")};}catch{canSave=false;}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));canSave=true;}catch{canSave=false;}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));canSave=true;}catch{canSave=false;}$("print").replaceChildren();};
 const q=new URLSearchParams(location.search), session=q.get("paid");
 if(session&&/^cs_live_[A-Za-z0-9]{20,}$/.test(session)){ if(state.session!==session){state.session=session;state.paidUntil=Date.now()+DAYS*864e5;} save(); }
 const ref=q.get("ref"); if(ref&&/^[A-Za-z0-9_-]{1,40}$/.test(ref)){state.ref=ref;save();} // which campaign sent this visitor; passed to Stripe only
@@ -123,7 +123,7 @@ function drawResults(){
  jobs=groupJobs(state.invoices,today); const open=jobs.filter(j=>j.open.length), due=open.filter(j=>j.next.status==="now");
  $("summary").textContent=open.length?`${money(open.reduce((s,j)=>s+j.total,0))} across ${open.length} job${open.length>1?"s":""} can still get a notice on time. ${due.length} need${due.length===1?"s":""} mailing within 10 days.`:"None of these invoices is inside the notice window. Talk to a construction attorney about what is left.";
  $("jobs").replaceChildren(...jobs.map((j,i)=>{const c=el("div",{className:"job"},el("h3",{textContent:j.job}),el("p",{textContent:`Owed by ${j.contractor}`}));
-  if(j.next){const n=j.next;c.append(el("p",{},el("span",{className:"tag "+n.status,textContent:`Mail by ${day(n.mailBy)}`})),el("p",{textContent:`${money(j.total)} for ${[...new Set(j.open.map(x=>x.workMonth))].sort().map(month).join(", ")}.`}),el("p",{className:"muted",textContent:`Estimated lien affidavit date if ${month(j.lastMonth)} was your last month on the job: ${day(j.fileBy)}.`}));
+  if(j.next){const n=j.next;c.append(el("p",{},el("span",{className:"tag "+n.status,textContent:n.days<0?`Deadline is ${day(n.deadline)}. Mail it today and call an attorney`:`Mail by ${day(n.mailBy)}`})),el("p",{textContent:`${money(j.total)} for ${[...new Set(j.open.map(x=>x.workMonth))].sort().map(month).join(", ")}.`}),el("p",{className:"muted",textContent:`Estimated lien affidavit date if ${month(j.lastMonth)} was your last month on the job: ${day(j.fileBy)}.`}));
    const d=D(j),r=drawSample; const box=el("input",{type:"checkbox",checked:picked(j),id:`s${i}`}), info=el("div",{hidden:!picked(j)}); box.onchange=()=>{d.send=box.checked;info.hidden=!box.checked;save();gate();drawSample();}; c.append(el("label",{className:"check",htmlFor:`s${i}`},box,el("span",{textContent:n.status==="now"?"Prepare a notice for this job":"Prepare a notice for this job now. It is not due yet."}))); info.append(el("div",{className:"grid"},field("Property owner",d,"owner","text",r,`o${i}`),field("Owner mailing address",d,"ownerAddress","text",r,`oa${i}`),field("Original (general) contractor",d,"gcName","text",r,`g${i}`),field("Original contractor mailing address",d,"gcAddress","text",r,`ga${i}`)),el("p",{className:"muted",textContent:"The county appraisal district website lists the property owner."})); c.append(info);}
   for(const x of j.late)c.append(el("p",{},el("span",{className:"tag late",textContent:"Past the date"}),` ${money(x.amount)} for ${month(x.workMonth)} work was due ${day(x.deadline)}. Left out of the notice. Ask an attorney.`));
   return c;}));
@@ -141,7 +141,10 @@ function letter(j,to,addr){
 }
 function drawSample(){const j=chosen()[0];if(!j||isPaid()){$("sample").replaceChildren();return;}const l=letter(j,D(j).owner,D(j).ownerAddress);l.classList.add("sample");$("sample").replaceChildren(l);}
 const ready=()=>{const miss=[];for(const [k,l] of ME)if(!state.me[k])miss.push(l);for(const j of chosen()){const d=D(j);if(!d.owner||!d.ownerAddress||!d.gcName||!d.gcAddress)miss.push(`owner and contractor details for ${j.job}`);}$("perr").textContent=miss.length?"Still needed: "+miss.join("; ")+".":"";return!miss.length;};
+const dateNow=()=>{const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;};
+const stalePage=()=>{if(dateNow()===today)return false;save();location.reload();return true;};
 function run(){
+ if(stalePage())return;
  $("err").textContent=""; const bad=state.invoices.findIndex(v=>!v.contractor||!v.job||!(v.amount>0)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(v.workMonth||"")||v.workMonth>thisMonth);
  const e=!state.fit?"Confirm the three conditions at the top first.":bad>=0?`Invoice ${state.invoices[bad].number||bad+1} needs a contractor, job, amount and a past or current work month.`:!state.months?"Check the month of work on each invoice, then tick the box.":"";
  if(e){$("err").textContent=e;$("err").scrollIntoView({block:"center"});return;}
@@ -149,17 +152,16 @@ function run(){
 }
 $("fit").checked=state.fit;$("months").checked=state.months;
 $("fit").onchange=e=>{state.fit=e.target.checked;if(!state.fit)$("results").hidden=true,state.ran=false;save();};
-$("months").onchange=e=>{state.months=e.target.checked;save();};
+$("months").onchange=e=>{state.months=e.target.checked;if(!state.months){state.ran=false;$("results").hidden=true;}save();};
 $("add").onclick=()=>{state.invoices.push({contractor:"",job:"",amount:"",workMonth:"",number:""});stale();drawInvoices();$(`c${state.invoices.length-1}`).focus();};
 $("clear").onclick=()=>{const {session,paidUntil,ref}=state;state={...blank(),session,paidUntil,ref};save();$("fit").checked=$("months").checked=false;$("csv").value="";$("msg").textContent="Cleared from this browser.";$("err").textContent="";$("results").hidden=true;drawInvoices();};
-$("csv").onchange=async e=>{const f=e.target.files[0];$("err").textContent=$("msg").textContent="";if(!f)return;try{if(f.size>2e6)throw new Error("That file is over 2 MB.");const r=readAging(await f.text());if(r.invoices.length>300)throw new Error("That file has more than 300 unpaid invoices. Split it up.");state.invoices=r.invoices;stale();drawInvoices();$("msg").textContent=`${r.invoices.length} unpaid invoices loaded.`+(r.credits?` ${r.credits} credit(s) left out: lower the matching invoice amounts yourself.`:"")+(r.skipped?` ${r.skipped} row(s) could not be read: add them by hand.`:"");}catch(x){$("err").textContent=x.message;}};
+$("csv").onchange=async e=>{const f=e.target.files[0];$("err").textContent=$("msg").textContent="";if(!f)return;try{if(f.size>2e6)throw new Error("That file is over 2 MB.");const r=readAging(await f.text());if(r.invoices.length>300)throw new Error("That file has more than 300 unpaid invoices. Split it up.");state.invoices=r.invoices;stale();drawInvoices();$("msg").textContent=`${r.invoices.length} unpaid invoices loaded.`+(r.credits?` ${r.credits} credit(s) left out: lower the matching invoice amounts yourself.`:"")+(r.skipped?` ${r.skipped} row(s) left out because they were not readable invoices: add any that are still owed by hand.`:"")+(r.checkAmounts?" Your file has no open balance column, so check that each amount is what is still unpaid.":"");}catch(x){$("err").textContent=x.message;}};
 $("run").onclick=run;
 if(CHECKOUT_URL)$("pay").href=CHECKOUT_URL+(state.ref?"?client_reference_id="+state.ref:"");else{$("pay").hidden=true;$("paynote").textContent="Checkout is not open yet.";}
-$("pay").onclick=e=>{{save();if(!canSave){e.preventDefault();$("perr").textContent="This browser is blocking saved data, so your invoices would be lost at checkout. Turn off private browsing and try again.";}}};
-const dateNow=()=>{const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dateNow()!==today)location.reload();});
-$("print-btn").onclick=()=>{if(dateNow()!==today){location.reload();return;}if(!ready())return;$("print").replaceChildren(...chosen().flatMap(j=>{const d=D(j);return[letter(j,d.owner,d.ownerAddress),letter(j,d.gcName,d.gcAddress)];}));window.print();};
-$("log").onclick=()=>{if(!ready())return;const c=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return`"${s.replaceAll('"','""')}"`;};const rows=[["Mail by","Job","Send to","Address","Amount","Date mailed","Certified mail number"]];for(const j of chosen()){const d=D(j);for(const p of[[d.owner,d.ownerAddress],[d.gcName,d.gcAddress]])rows.push([j.next.mailBy,j.job,...p,j.total.toFixed(2),"",""]);}
+$("pay").onclick=e=>{if(stalePage()){e.preventDefault();return;}{save();if(!canSave){e.preventDefault();$("perr").textContent="This browser is blocking saved data, so your invoices would be lost at checkout. Turn off private browsing and try again.";}}};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)stalePage();});
+$("print-btn").onclick=()=>{if(stalePage()||!ready())return;$("print").replaceChildren(...chosen().flatMap(j=>{const d=D(j);return[letter(j,d.owner,d.ownerAddress),letter(j,d.gcName,d.gcAddress)];}));window.print();};
+$("log").onclick=()=>{if(stalePage()||!ready())return;const c=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return`"${s.replaceAll('"','""')}"`;};const rows=[["Mail by","Job","Send to","Address","Amount","Date mailed","Certified mail number"]];for(const j of chosen()){const d=D(j);for(const p of[[d.owner,d.ownerAddress],[d.gcName,d.gcAddress]])rows.push([j.next.mailBy,j.job,...p,j.total.toFixed(2),"",""]);}
  const a=el("a",{href:URL.createObjectURL(new Blob([rows.map(r=>r.map(c).join(",")).join("\r\n")],{type:"text/csv"})),download:"lien-notice-mailing-log.csv"});a.click();};
 drawInvoices(); if(state.ran&&state.fit&&state.months)drawResults(); if(isPaid()){if(session&&!state.invoices.length)$("msg").textContent="Payment received. Add your invoices to print notices.";else if(session)$("paid").scrollIntoView();}
 </script>

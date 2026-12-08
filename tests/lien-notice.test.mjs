@@ -22,7 +22,10 @@ test("status on and after the 15th",()=>{
 });
 test("aging export with title rows, sections, totals, credits and bad rows",()=>{
  const r=readAging('A/R Aging Detail\r\n\r\nDate,Transaction type,Num,Customer,Due date,Amount,Open balance\r\n61 - 90 days,,,,,,\r\n09/14/2026,Invoice,1041,"Acme GC, LLC:Elm St Office",10/14/2026,"$9,000.00","$8,500.50"\r\n09/20/2026,Credit Memo,12,Acme,,-100,(100.00)\r\n10/02/2026,Invoice,1050,Acme,,x,abc\r\nTotal,,,,,,"$8,400.50"\r\n');
- assert.deepEqual(r,{invoices:[{contractor:"Acme GC, LLC",job:"Elm St Office",number:"1041",amount:8500.5,workMonth:"2026-09",estimated:true}],credits:1,skipped:1});
+ assert.deepEqual(r,{invoices:[{contractor:"Acme GC, LLC",job:"Elm St Office",number:"1041",amount:8500.5,workMonth:"2026-09",estimated:true}],credits:1,skipped:1,checkAmounts:false});
+ const g=readAging("Date,Type,Customer,Amount\n9/1/2026,Invoice,A:B,5\n9/1/2026,Journal Entry,A:B,7\n");
+ assert.equal(g.invoices.length,1);assert.equal(g.skipped,1);assert.equal(g.checkAmounts,true);
+ assert.throws(()=>readAging("Date,Customer,Total\n9/1/2026,A:B,5\n"));
  assert.throws(()=>readAging("a,b\n1,2"));
 });
 test("late amounts stay out of the notice total",()=>{
