@@ -32,19 +32,20 @@
 <script>
 const CHECKOUT_URL=""; // Set to the approved live Stripe payment link.
 // The download is encrypted. The key is only in the address Stripe sends buyers to, after the #.
-const $=id=>document.getElementById(id), key=location.hash.slice(1);
+const $=id=>document.getElementById(id), key=location.hash.slice(1)||new URLSearchParams(location.search).get("k")||"";
 document.querySelectorAll(".buy").forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL;else a.hidden=true;});
 document.querySelector(".note-closed").hidden=!!CHECKOUT_URL;
 if(/^[\w-]{22}$/.test(key)){$("thanks").hidden=false;$("pitch").hidden=$("price").hidden=true;}
 $("get").onclick=async()=>{
-  $("err").textContent="";
+  $("err").textContent="";$("get").disabled=true;$("get").textContent="Preparing your download...";
   try{
-    const r=await fetch("/assets/get-paid-tracker.bin");if(!r.ok)throw 0;
+    const r=await fetch("/assets/get-paid-tracker.bin",{signal:AbortSignal.timeout(30000)});if(!r.ok)throw 0;
     const data=new Uint8Array(await r.arrayBuffer()), raw=Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")+"=="),c=>c.charCodeAt(0));
     const k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
     const zip=await crypto.subtle.decrypt({name:"AES-GCM",iv:data.slice(0,12)},k,data.slice(12));
-    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([zip],{type:"application/zip"}));a.download="Get-Paid-Tracker.zip";document.body.append(a);a.click();a.remove();
-  }catch{$("err").textContent="The download didn't work. Email gwc2780@gmail.com from the address you paid with and we'll send it to you.";}
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([zip],{type:"application/zip"}));a.download="Get-Paid-Tracker.zip";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }catch{$("err").textContent="The download didn't work. Try again, or email gwc2780@gmail.com from the address you paid with and we'll send it to you.";}
+  $("get").disabled=false;$("get").textContent="Download the tracker";
 };
 </script>
 </body></html>
