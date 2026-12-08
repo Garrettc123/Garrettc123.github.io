@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c2c">
+<title>Texas Lien Notice Deadlines From Your Unpaid Invoices | Garcar</title>
+<meta name="description" content="Texas subcontractors and suppliers: see which unpaid commercial invoices need a lien notice by the 15th. Free deadline check in your browser. $79 prints the notices.">
+<link rel="canonical" href="https://garrettc123.github.io/lien-notices.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/theme.css">
+<style>
+body{font-size:17px}.hero-band .inner{max-width:58rem;padding:2rem 1.15rem}.hero-band h1{font-size:clamp(2.1rem,7vw,3.6rem);max-width:20ch}.hero-band .lede{max-width:44ch;font-size:1.25rem}
+.wrap{padding-top:1rem}.sheet{padding:1.2rem}p,li,label,input,select,table{font-size:1.05rem}h2{font-size:1.75rem}
+.inv,.job{background:var(--card);border:1px solid var(--line);padding:1rem;margin:.8rem 0}.grid{display:grid;gap:.2rem .8rem}@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.inv label,.job label{margin:.4rem 0 .2rem}.job h3{margin:0;font-size:1.25rem}.tag{display:inline-block;padding:.15rem .55rem;font-weight:700;background:#3a4452}.now{background:#d4b36a;color:#0b1118}.late{background:#8c2f2f;color:#fff}
+.quiet{background:transparent;color:var(--focus);border:1px solid var(--line);font-size:1rem;padding:.7rem 1rem;margin-right:.4rem}.err{color:#ffb4a8;font-weight:600}.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}.check input{flex:none;margin-top:.35rem}
+.letter{background:#fff;color:#111;padding:1.6rem;margin:1rem 0;font:16px/1.45 Georgia,serif;position:relative;overflow:hidden;overflow-wrap:anywhere}.letter p,.letter td,.letter th{font-size:16px;color:#111}.letter h3{font-size:19px;text-align:center}.letter table{background:#fff}.letter th,.letter td{background:#fff;color:#111;padding:.3rem;border-color:#bbb}
+.sample:after{content:"SAMPLE";position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(3rem,15vw,8rem) sans-serif;white-space:nowrap;overflow-wrap:normal;color:rgba(160,0,0,.2);transform:rotate(-25deg);pointer-events:none}
+[hidden]{display:none!important}#print{display:none}
+@media print{body{background:#fff}body>*:not(#print){display:none!important}#print{display:block}.letter{margin:0;padding:0;break-after:page}.letter:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="bar">Texas subcontractors and suppliers</div>
+<header class="hero-band"><div class="inner">
+<h1>Which unpaid jobs need a lien notice by the 15th?</h1>
+<p class="lede" id="hook">Load your unpaid invoices. See each notice deadline free. Print the notices for $79.</p>
+<p class="muted">Your invoices stay in this browser. They are not uploaded to us.</p>
+<p><a class="cta" href="#tool">Check my invoices free</a></p>
+</div></header>
+<div class="wrap"><div class="sheet"><main>
+<p class="ask"><strong>This software is not a substitute for the advice of an attorney.</strong> It applies the general calendar rule to the facts you enter. It does not decide whether you have a lien.</p>
+<h2>Use this only if all three are true</h2>
+<ul>
+<li>The job is <strong>private and commercial</strong>. Homes, condos and government jobs follow different rules.</li>
+<li>You were hired by a <strong>contractor, sub or supplier</strong>, not directly by the property owner.</li>
+<li>The prime contract on the job was signed in <strong>2022 or later</strong>.</li>
+</ul>
+<label class="check"><input type="checkbox" id="fit"> <span>All three are true for every invoice I enter.</span></label>
+
+<section id="tool">
+<h2>1. Add unpaid invoices</h2>
+<label for="csv">A/R Aging Detail report, saved as CSV</label>
+<input type="file" id="csv" accept=".csv,text/csv">
+<p><button type="button" class="quiet" id="add">Type one in instead</button><button type="button" class="quiet" id="clear">Clear my data</button></p>
+<p id="msg" role="status"></p><p id="err" class="err" role="alert"></p>
+<div id="invoices"></div>
+<div id="checkbox" hidden>
+<label class="check"><input type="checkbox" id="months"> <span>I checked the <strong>month the work was done</strong> on every invoice. The invoice date is often a later month, and using it can make you miss the deadline.</span></label>
+<button type="button" id="run">Show my deadlines</button></div>
+</section>
+
+<section id="results" hidden>
+<h2>2. Your deadlines</h2><p id="summary"></p><div id="jobs"></div>
+<h2>3. Your company</h2>
+<div class="grid" id="me"></div>
+<h2>4. Print and mail</h2>
+<p>You get one notice addressed to the owner and one to the original contractor for each job above, plus a certified-mail log.</p>
+<div id="sample"></div>
+<div class="price" id="buy"><p><strong>$79</strong> one time. Every notice you need for 35 days, on this device.</p>
+<p><a class="cta" id="pay" href="#">Pay $79 and print my notices</a></p>
+<p class="muted" id="paynote">After paying, Stripe brings you back here with your invoices still loaded. Stay in this same browser.</p></div>
+<div id="paid" hidden><p><strong>Paid. Your notices are ready.</strong></p><button type="button" id="print-btn">Print or save as PDF</button> <button type="button" class="quiet" id="log">Download mailing log</button>
+<ol><li>Check every name, address and amount.</li><li>Send each notice by certified mail, or a traceable service that confirms receipt.</li><li>Keep the receipts. They prove the mailing date.</li></ol></div>
+<p id="perr" class="err" role="alert"></p>
+</section>
+
+<h2>The rule this uses</h2>
+<p>For work under a contractor or sub on a private commercial job, the notice must be sent by the 15th day of the third month after the month of the work (<a href="https://statutes.capitol.texas.gov/Docs/PR/htm/PR.53.htm">Texas Property Code §53.056</a>). September work means December 15. The notice wording follows the form in that section.</p>
+<p>The lien affidavit is a separate, later filing with the county clerk (§53.052). This tool shows an estimated date for it but does not prepare it.</p>
+<p>Not covered: retainage notices, which can be due sooner; bonded jobs; government jobs; homes. Talk to a Texas construction attorney about those, about any missed deadline, and before filing a lien.</p>
+<p class="muted">Garcar Enterprise, Alvarado, Texas. Trouble with a purchase? <a href="mailto:gwc2780@gmail.com?subject=Lien%20notice%20tool">gwc2780@gmail.com</a></p>
+</main></div></div>
+<div id="print"></div>
+<script type="module">
+import {readAging,groupJobs,deadlineFor} from "./lien-notice-core.mjs";
+const CHECKOUT_URL=""; // Set to the approved live Stripe payment link.
+const $=id=>document.getElementById(id), KEY="garcar-lien-v1", DAYS=35;
+const now=new Date(), today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+const money=n=>n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+const day=s=>new Date(s+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"});
+const month=s=>new Date(s+"-15T12:00:00Z").toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"});
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e;};
+const blank=()=>({invoices:[],details:{},me:{},fit:false,months:false,ran:false,paidUntil:0});
+let state=blank(), jobs=[], canSave=true;
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||"{}")};}catch{canSave=false;}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));canSave=true;}catch{canSave=false;}};
+const q=new URLSearchParams(location.search), session=q.get("paid");
+if(session&&/^cs_live_[A-Za-z0-9]{20,}$/.test(session)){ if(state.session!==session){state.session=session;state.paidUntil=Date.now()+DAYS*864e5;} save(); }
+const isPaid=()=>state.paidUntil>Date.now();
+
+const thisMonth=today.slice(0,7), [ty,tm]=thisMonth.split("-").map(Number);
+for(const back of [3,2]){const w=new Date(Date.UTC(ty,tm-1-back,1)).toISOString().slice(0,7),d=deadlineFor(w,today);
+ if(d.days>=0&&d.status!=="late"){$("hook").textContent=`Not paid for ${month(w)} work? Mail the notice by ${day(d.mailBy)}. Check every unpaid invoice free. Print the notices for $79.`;break;}}
+
+function field(label,obj,k,type="text",onchange,id){
+ const input=el("input",{type,value:obj[k]??"",id}); if(type==="number"){input.min="0.01";input.step="0.01";input.inputMode="decimal";} if(type==="month"){input.max=thisMonth;input.placeholder="2026-09";}
+ input.addEventListener("input",()=>{obj[k]=type==="number"?Number(input.value):input.value.trim();save();onchange?.();});
+ return el("div",{},el("label",{htmlFor:id,textContent:label}),input);
+}
+const stale=()=>{state.ran=false;state.months=false;$("months").checked=false;$("results").hidden=true;save();};
+function drawInvoices(){
+ $("invoices").replaceChildren(...state.invoices.map((v,i)=>{
+  const g=el("div",{className:"grid"},field("Contractor who owes you",v,"contractor","text",stale,`c${i}`),field("Job name and address",v,"job","text",stale,`j${i}`),field("Unpaid amount, without retainage",v,"amount","number",stale,`a${i}`),field("Month the work was done",v,"workMonth","month",stale,`w${i}`));
+  const rm=el("button",{type:"button",className:"quiet",textContent:"Remove"}); rm.onclick=()=>{state.invoices.splice(i,1);stale();drawInvoices();};
+  return el("div",{className:"inv"},el("strong",{textContent:v.number?`Invoice ${v.number}`:`Invoice ${i+1}`}),v.estimated?el("p",{className:"muted",textContent:"Month filled in from the invoice date. Change it if the work was earlier."}):"",g,rm);
+ }));
+ $("checkbox").hidden=!state.invoices.length;
+}
+const D=j=>state.details[j.id]??={gcName:j.contractor};
+const ME=[["name","Your company name"],["person","Contact person"],["address","Mailing address"],["work","Type of labor or materials"]];
+function drawResults(){
+ jobs=groupJobs(state.invoices,today); const open=jobs.filter(j=>j.open.length), due=open.filter(j=>j.next.status==="now");
+ $("summary").textContent=open.length?`${money(open.reduce((s,j)=>s+j.total,0))} across ${open.length} job${open.length>1?"s":""} can still get a notice on time. ${due.length} need${due.length===1?"s":""} mailing within 10 days.`:"None of these invoices is inside the notice window. Talk to a construction attorney about what is left.";
+ $("jobs").replaceChildren(...jobs.map((j,i)=>{const c=el("div",{className:"job"},el("h3",{textContent:j.job}),el("p",{textContent:`Owed by ${j.contractor}`}));
+  if(j.next){const n=j.next;c.append(el("p",{},el("span",{className:"tag "+n.status,textContent:`Mail by ${day(n.mailBy)}`})),el("p",{textContent:`${money(j.total)} for ${[...new Set(j.open.map(x=>x.workMonth))].sort().map(month).join(", ")}.`}),el("p",{className:"muted",textContent:`Estimated lien affidavit date if ${month(j.lastMonth)} was your last month on the job: ${day(j.fileBy)}.`}));
+   const d=D(j),r=drawSample; c.append(el("div",{className:"grid"},field("Property owner",d,"owner","text",r,`o${i}`),field("Owner mailing address",d,"ownerAddress","text",r,`oa${i}`),field("Original (general) contractor",d,"gcName","text",r,`g${i}`),field("Original contractor mailing address",d,"gcAddress","text",r,`ga${i}`)),el("p",{className:"muted",textContent:"The county appraisal district website lists the property owner."}));}
+  for(const x of j.late)c.append(el("p",{},el("span",{className:"tag late",textContent:"Past the date"}),` ${money(x.amount)} for ${month(x.workMonth)} work was due ${day(x.deadline)}. Left out of the notice. Ask an attorney.`));
+  return c;}));
+ $("me").replaceChildren(...ME.map(([k,l])=>field(l,state.me,k,"text",drawSample,`me-${k}`)));
+ $("results").hidden=false; $("buy").hidden=isPaid()||!open.length; $("paid").hidden=!isPaid()||!open.length; drawSample();
+}
+function letter(j,to,addr){
+ const d=D(j),line=(a,b)=>el("p",{},el("strong",{textContent:a+": "}),b||"________________");
+ const hired=j.contractor.toLowerCase()===(d.gcName||"").toLowerCase()?"Same as original contractor":j.contractor;
+ return el("div",{className:"letter"},el("p",{},to||"________________",el("br"),addr||"________________"),el("h3",{textContent:"NOTICE OF CLAIM FOR UNPAID LABOR OR MATERIALS"}),el("p",{},el("strong",{textContent:"WARNING: This notice is provided to preserve lien rights."})),el("p",{textContent:"Owner's property may be subject to a lien if sufficient funds are not withheld from future payments to the original contractor to cover this debt."}),
+ line("Date",day(today)),line("Project description and/or address",j.job),line("Claimant's name",state.me.name),line("Type of labor or materials provided",state.me.work),line("Original contractor's name",d.gcName),line("Party with whom claimant contracted if different from original contractor",hired),line("Claim amount",money(j.total)),
+ el("p",{textContent:"Unpaid amounts by month of work: "+j.open.map(x=>`${month(x.workMonth)}${x.number?` (invoice ${x.number})`:""} ${money(x.amount)}`).join("; ")}),
+ el("p",{},el("br"),state.me.person||"________________"," (Claimant's contact person)",el("br"),state.me.address||"________________"," (Claimant's address)"));
+}
+function drawSample(){const j=jobs.find(x=>x.open.length);if(!j||isPaid()){$("sample").replaceChildren();return;}const l=letter(j,D(j).owner,D(j).ownerAddress);l.classList.add("sample");$("sample").replaceChildren(l);}
+const ready=()=>{const miss=[];for(const [k,l] of ME)if(!state.me[k])miss.push(l);for(const j of jobs.filter(x=>x.open.length)){const d=D(j);if(!d.owner||!d.ownerAddress||!d.gcName||!d.gcAddress)miss.push(`owner and contractor details for ${j.job}`);}$("perr").textContent=miss.length?"Still needed: "+miss.join("; ")+".":"";return!miss.length;};
+function run(){
+ $("err").textContent=""; const bad=state.invoices.findIndex(v=>!v.contractor||!v.job||!(v.amount>0)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(v.workMonth||"")||v.workMonth>thisMonth);
+ const e=!state.fit?"Confirm the three conditions at the top first.":bad>=0?`Invoice ${state.invoices[bad].number||bad+1} needs a contractor, job, amount and a past or current work month.`:!state.months?"Check the month of work on each invoice, then tick the box.":"";
+ if(e){$("err").textContent=e;$("err").scrollIntoView({block:"center"});return;}
+ state.ran=true;save();drawResults();$("results").scrollIntoView();
+}
+$("fit").checked=state.fit;$("months").checked=state.months;
+$("fit").onchange=e=>{state.fit=e.target.checked;if(!state.fit)$("results").hidden=true,state.ran=false;save();};
+$("months").onchange=e=>{state.months=e.target.checked;save();};
+$("add").onclick=()=>{state.invoices.push({contractor:"",job:"",amount:"",workMonth:"",number:""});stale();drawInvoices();$(`c${state.invoices.length-1}`).focus();};
+$("clear").onclick=()=>{const {session,paidUntil}=state;state={...blank(),session,paidUntil};save();$("fit").checked=$("months").checked=false;$("csv").value="";$("msg").textContent="Cleared from this browser.";$("err").textContent="";$("results").hidden=true;drawInvoices();};
+$("csv").onchange=async e=>{const f=e.target.files[0];$("err").textContent=$("msg").textContent="";if(!f)return;try{if(f.size>2e6)throw new Error("That file is over 2 MB.");const r=readAging(await f.text());if(r.invoices.length>300)throw new Error("That file has more than 300 unpaid invoices. Split it up.");state.invoices=r.invoices;stale();drawInvoices();$("msg").textContent=`${r.invoices.length} unpaid invoices loaded.`+(r.credits?` ${r.credits} credit(s) left out: lower the matching invoice amounts yourself.`:"")+(r.skipped?` ${r.skipped} row(s) could not be read: add them by hand.`:"");}catch(x){$("err").textContent=x.message;}};
+$("run").onclick=run;
+if(CHECKOUT_URL)$("pay").href=CHECKOUT_URL;else{$("pay").hidden=true;$("paynote").textContent="Checkout is not open yet.";}
+$("pay").onclick=e=>{if(!ready())e.preventDefault();else{save();if(!canSave){e.preventDefault();$("perr").textContent="This browser is blocking saved data, so your invoices would be lost at checkout. Turn off private browsing and try again.";}}};
+$("print-btn").onclick=()=>{if(!ready())return;$("print").replaceChildren(...jobs.filter(j=>j.open.length).flatMap(j=>{const d=D(j);return[letter(j,d.owner,d.ownerAddress),letter(j,d.gcName,d.gcAddress)];}));window.print();};
+$("log").onclick=()=>{if(!ready())return;const c=s=>{s=String(s);if(/^[=+\-@]/.test(s))s="'"+s;return`"${s.replaceAll('"','""')}"`;};const rows=[["Mail by","Job","Send to","Address","Amount","Date mailed","Certified mail number"]];for(const j of jobs.filter(x=>x.open.length)){const d=D(j);for(const p of[[d.owner,d.ownerAddress],[d.gcName,d.gcAddress]])rows.push([j.next.mailBy,j.job,...p,j.total.toFixed(2),"",""]);}
+ const a=el("a",{href:URL.createObjectURL(new Blob([rows.map(r=>r.map(c).join(",")).join("\r\n")],{type:"text/csv"})),download:"lien-notice-mailing-log.csv"});a.click();};
+drawInvoices(); if(state.ran&&state.fit&&state.months)drawResults(); if(isPaid()){if(session&&!state.invoices.length)$("msg").textContent="Payment received. Add your invoices to print notices.";else if(session)$("paid").scrollIntoView();}
+</script>
+</body></html>

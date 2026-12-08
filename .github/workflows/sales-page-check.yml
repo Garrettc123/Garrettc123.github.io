@@ -36,7 +36,7 @@ jobs:
           PY
           node --check /tmp/dfw-intake.js
       - name: Validate local CSV analyzer
-        run: node --test tests/callback-preview.test.mjs
+        run: node --test tests/callback-preview.test.mjs tests/lien-notice.test.mjs
       - name: Syntax-check browser-only preview
         shell: bash
         run: |
