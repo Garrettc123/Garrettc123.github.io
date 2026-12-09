@@ -30,7 +30,7 @@
 <p class="muted">This is a tracking tool, not legal or accounting advice. Garcar Enterprise, Alvarado, Texas. Trouble with a purchase? <a href="mailto:gwc2780@gmail.com?subject=Get-Paid%20Tracker">gwc2780@gmail.com</a></p>
 </main></div></div>
 <script>
-const CHECKOUT_URL=""; // Set to the approved live Stripe payment link.
+const CHECKOUT_URL="https://buy.stripe.com/eVq8wPenj0hQ5YLcS743S2G";
 // The download is encrypted. The key is only in the address Stripe sends buyers to, after the #.
 const $=id=>document.getElementById(id), key=location.hash.slice(1)||new URLSearchParams(location.search).get("k")||"";
 document.querySelectorAll(".buy").forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL;else a.hidden=true;});
