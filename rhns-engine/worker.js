@@ -5,6 +5,7 @@ importScripts(PYODIDE + "pyodide.js");
 const FILES = [
   "engine/__init__.py", "engine/ops.py", "engine/policy.py", "engine/policy.npz",
   "engine/solver.py", "engine/skills.py", "engine/goals.py",
+  "engine/rules.py", "engine/objects.py", "engine/tiles.py",
   "symbolic/__init__.py", "symbolic/plan_verifier.py",
 ];
 

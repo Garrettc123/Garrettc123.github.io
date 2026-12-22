@@ -45,7 +45,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
 <p class="small">Everything below runs on your device. The page downloads the engine (about 3&nbsp;MB) and a Python runtime the first time you press a button, so the first run takes a little while.</p>
 
 <h2>Try it on real ARC-AGI-1 puzzles</h2>
-<p>These are 10 puzzles from the ARC-AGI-1 public evaluation set, the harder of its two public sets. The engine solved 7 of them in our benchmark run and found nothing for the other 3. Across all 400 puzzles in that set, it solves 7.</p>
+<p>These are 12 puzzles from the ARC-AGI-1 public evaluation set, the harder of its two public sets. The engine solved 10 of them in our benchmark run and found nothing for the other 2. Across all 400 puzzles in that set, it solves 32.</p>
 <div class="row">
 <label for="pick" class="small">Puzzle</label>
 <select id="pick"></select>
@@ -70,20 +70,21 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
 <tbody>
 <tr><td>420 new puzzles built from the engine's own operations</td><td class="n">96.2%</td><td class="n">3</td></tr>
 <tr><td>Same puzzles, the repository's earlier tree search (LATS)</td><td class="n">39.3%</td><td class="n">1</td></tr>
-<tr><td>ARC-AGI-1 public training set (400, easier)</td><td class="n">9.25%</td><td class="n">2</td></tr>
-<tr><td>ARC-AGI-1 public evaluation set (400, harder)</td><td class="n">1.75%</td><td class="n">0</td></tr>
+<tr><td>ARC-AGI-1 public training set (400, easier)</td><td class="n">20.75%</td><td class="n">4</td></tr>
+<tr><td>ARC-AGI-1 public evaluation set (400, harder)</td><td class="n">8.0%</td><td class="n">2</td></tr>
 </tbody>
 </table>
-<p>For scale, the 2020 Kaggle winner <a href="https://arcprize.org/blog/introducing-arc-agi-public-leaderboard">scores 39%</a> on the public evaluation set, and the best current systems <a href="https://arxiv.org/pdf/2603.13372">reach 93.0%</a> on ARC-AGI-1. This engine is not competitive on ARC. The 96.2% figure uses puzzles made from the engine's own operations, so it shows the parts work together. It does not measure general reasoning.</p>
+<p>For scale, the 2020 Kaggle winner <a href="https://arcprize.org/blog/introducing-arc-agi-public-leaderboard">scores 39%</a> on the public evaluation set, and the best current systems <a href="https://arxiv.org/pdf/2603.13372">reach 93.0%</a> on ARC-AGI-1. Before learned rules were added, the evaluation score was 1.75%. The rules were developed on the training set only, and the evaluation set was scored once at the end. This engine is still not competitive on ARC. The 96.2% figure uses puzzles made from the engine's own operations, so it shows the parts work together. It does not measure general reasoning.</p>
 
 <h2>What it is, and what it isn't</h2>
 <ul>
 <li>It searches over 131 grid operations, guided by a small trained model, and splits a puzzle by colour when one program can't explain it.</li>
+<li>When no program fits, it learns a rule from the examples: a lookup of each output cell from what surrounds the input cell, a combination of the input's two halves, a tiling, or one object cut out. A rule is used only if it reproduces every example and has seen every test cell's evidence before.</li>
 <li>"Approved" means the program reproduces every example and the programs that fit agree on the answer. It is not a promise that the answer is right.</li>
 <li>The planner is only as good as the steps it is given. It can't check that they describe the real world.</li>
 <li>It never acts. It returns answers and plans, and nothing else.</li>
 </ul>
-<p class="small">Source, tests and the command that reproduces every number: <a href="https://github.com/Garrettc123/RHNS-Architecture">github.com/Garrettc123/RHNS-Architecture</a> (engine version <span id="ver">2f88631</span>). Puzzles from <a href="https://github.com/fchollet/ARC-AGI">ARC-AGI</a> by François Chollet, Apache License 2.0.</p>
+<p class="small">Source, tests and the command that reproduces every number: <a href="https://github.com/Garrettc123/RHNS-Architecture">github.com/Garrettc123/RHNS-Architecture</a> (engine version <span id="ver">546a575</span>). Puzzles from <a href="https://github.com/fchollet/ARC-AGI">ARC-AGI</a> by François Chollet, Apache License 2.0.</p>
 
 <footer>
 <p><strong>Garrett Carrol</strong><br>Garcar Enterprise<br>60 Live Oak Street, Alvarado, TX 76009</p>
@@ -142,8 +143,33 @@ function opName(op) {
   m = op.match(/^keep_(\d)$/); if (m) return `keep colour ${m[1]}`;
   return op.replace(/_/g, " ");
 }
+const RULES = {colour: "the cell's colour", enclosed: "whether the cell is enclosed", size: "the size of the cell's object",
+  n4: "the four neighbours", n8: "all eight neighbours", rowcol: "the colours in the cell's row and column",
+  rays4: "the first colour seen in each direction", rays8: "the first colour seen in eight directions",
+  mod2: "the cell's position in a 2 by 2 pattern", mod3: "the cell's position in a 3 by 3 pattern", count8: "how many neighbours of each colour"};
+const TILE = {id: "as is", flip_h: "mirrored", flip_v: "upside down", rot180: "turned 180°", rot90: "turned right",
+  rot270: "turned left", transpose: "transposed", anti_transpose: "anti-transposed", empty: "empty"};
+const PICK = {"odd colour": "the one whose colours no other object has", "odd shape": "the one whose shape no other object has"};
+function describeRule(spec) {
+  const f = spec.features;
+  if (f === "halves") return `combine the ${spec.how === "lr" ? "left and right" : "top and bottom"} halves cell by cell (a rule of ${spec.table.length} cases)`;
+  if (f === "pick") return `cut out ${PICK[spec.select] ? "the object " + PICK[spec.select].replace(/^the one /, "") : "the " + spec.select + " object"}`;
+  if (f === "tiles") return spec.kind === "blocks" ? `make each cell a ${spec.k[0]} by ${spec.k[1]} block`
+    : spec.kind === "tiles" ? `a ${spec.k[0]} by ${spec.k[1]} grid of copies, row by row: ${spec.tiles.map(r => r.map(t => TILE[t] || t).join(", ")).join("; ")}`
+    : `put a copy of the grid wherever a cell is ${spec.kind === "self" ? "filled" : "empty"}`;
+  if (f === "atoms") return `look up each cell from ${spec.atoms.join(", ")} (a rule of ${spec.table.length} cases)`;
+  const parts = f.replace(/^rel:/, "").split("+").map(p => RULES[p] || p.replace(/r$/, " (as colour relations)"));
+  return `look up each cell from ${parts.join(" and ")} (a rule of ${spec.table.length} cases)`;
+}
+function shortProgram(program) {
+  if (program[0] !== "rule") return JSON.stringify(program);
+  const spec = Object.fromEntries(Object.entries(program[2]).filter(([k]) => k !== "table"));
+  if (program[2].table) spec.table = `${program[2].table.length} entries`;
+  return JSON.stringify(["rule", program[1], spec]);
+}
 function describe(program) {
   if (!program) return "";
+  if (program[0] === "rule") return (program[1].length ? program[1].map(opName).join(" → ") + " → " : "") + describeRule(program[2]);
   if (program[0] === "seq") return program[1].length ? program[1].map(opName).join(" → ") : "leave it as it is";
   const parts = Object.entries(program[2]).map(([c, p]) => `colour ${c}: ${describe(p)}`);
   return "split by colour, then " + parts.join("; ");
@@ -165,9 +191,9 @@ async function solve() {
     meta.textContent = `${r.steps.toLocaleString()} of ${BUDGET.toLocaleString()} search steps, ${(r.ms / 1000).toFixed(1)} s on this device.`;
     if (r.verdict === "APPROVED") {
       const prog = document.createElement("p");
-      prog.innerHTML = `Program that explains every example: <strong></strong><br><code></code>`;
+      prog.innerHTML = `${r.program[0] === "rule" ? "Rule learned from the examples" : "Program that explains every example"}: <strong></strong><br><code></code>`;
       prog.querySelector("strong").textContent = describe(r.program);
-      prog.querySelector("code").textContent = JSON.stringify(r.program);
+      prog.querySelector("code").textContent = shortProgram(r.program);
       box.append(prog, meta);
       const pairs = document.createElement("div"); pairs.className = "pairs";
       let right = true;
@@ -180,7 +206,7 @@ async function solve() {
       const why = document.createElement("p");
       why.textContent = r.verdict === "FLAGGED"
         ? "Several programs fit every example but disagree on the answer, so it does not commit to one."
-        : "No program within its operations fits every example inside the step budget, so it gives no answer rather than a guess.";
+        : "No program within its operations fits every example inside the step budget, and no rule it can learn covers the test, so it gives no answer rather than a guess.";
       box.append(why, meta);
     }
     out.innerHTML = ""; out.appendChild(box);
