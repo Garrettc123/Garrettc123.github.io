@@ -1,4 +1,4 @@
-# Garcar Enterprise LLC
+# Garcar Enterprise
 
 > Garcar Enterprise is a Texas-based business offering evidence-based lead follow-up reviews and separately scoped business automation, AI agent workflows, and integration engineering. A code repository or demonstration is not evidence of a live customer deployment.
 
