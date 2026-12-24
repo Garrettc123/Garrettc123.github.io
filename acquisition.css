@@ -1,0 +1,31 @@
+/* Scoped to acquisition pages; no tracking, external fonts, or runtime requests. */
+.acquisition-page { --acq-bg:#0b1118; --acq-card:#172433; --acq-gold:#e8c989; --acq-ink:#f7f1e6; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:16px; background:var(--acq-bg); color:var(--acq-ink); }
+.acquisition-page .skip-link { position:absolute; left:1rem; top:-6rem; padding:.8rem 1.1rem; background:#fff; color:#111; z-index:50; }
+.acquisition-page .skip-link:focus { top:1rem; }
+.acquisition-page .acq-nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.9rem max(1.1rem,calc((100vw - 72rem)/2)); border-bottom:1px solid #2f4050; background:#111b26; }
+.acquisition-page .acq-brand { font-weight:750; color:var(--acq-ink); letter-spacing:-.02em; }
+.acquisition-page .acq-nav div { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.4rem; }
+.acquisition-page .acq-nav a { font-size:.95rem; text-decoration:none; color:var(--acq-gold); }
+.acquisition-page .acq-nav .acq-brand { color:var(--acq-ink); }
+.acquisition-page .bar { padding:.75rem 1rem; font-size:.8rem; letter-spacing:.11em; }
+.acquisition-page .hero-band { background:radial-gradient(ellipse at 86% 5%,#203345 0,transparent 62%),#0b1118; }
+.acquisition-page .hero-band .inner { max-width:72rem; padding:clamp(2rem,5vw,4.5rem) 1.25rem; }
+.acquisition-page .hero-band h1 { font-family:Georgia,serif; font-size:clamp(2.5rem,6vw,4.8rem); line-height:1.06; max-width:19ch; letter-spacing:-.035em; }
+.acquisition-page .hero-band .lede { font-size:clamp(1.12rem,2vw,1.45rem); max-width:47ch; line-height:1.55; }
+.acquisition-page .hero-band .muted { font-size:1rem; max-width:52ch; }
+.acquisition-page .hero-band .mark { font-size:.85rem; letter-spacing:.13em; }
+.acquisition-page .wrap { max-width:72rem; padding:2rem 1.15rem 3rem; }
+.acquisition-page .sheet { border-radius:1rem; padding:clamp(1.2rem,3vw,2.5rem); }
+.acquisition-page h1 { overflow-wrap:break-word; }
+.acquisition-page h2 { font-size:clamp(1.45rem,3vw,2.05rem); line-height:1.2; }
+.acquisition-page p,.acquisition-page li { font-size:1.075rem; line-height:1.62; }
+.acquisition-page .cta,.acquisition-page button,.acquisition-page .btn { border-radius:.68rem; font-size:1.04rem; min-height:44px; padding:.9rem 1.25rem; text-underline-offset:3px; }
+.acquisition-page .cta:focus-visible,.acquisition-page button:focus-visible,.acquisition-page a:focus-visible,.acquisition-page summary:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+.acquisition-page .price,.acquisition-page .panel,.acquisition-page .card,.acquisition-page .ask { border-radius:.85rem; }
+.acquisition-page .table-wrap { border-radius:.75rem; }
+.acquisition-page table { font-size:1rem; }
+.acquisition-page th,.acquisition-page td { padding:.8rem; }
+.acquisition-page input,.acquisition-page select { border-radius:.55rem; min-height:44px; font-size:1rem; }
+.acquisition-page label { font-size:1rem; }
+@media(max-width:600px){.acquisition-page .acq-nav{align-items:flex-start;flex-direction:column;gap:.5rem}.acquisition-page .acq-nav div{gap:.65rem 1rem}.acquisition-page .hero-band .inner{padding:2.3rem 1rem}.acquisition-page .sheet{padding:1.1rem}.acquisition-page .wrap{padding:1rem .65rem 2rem}.acquisition-page .hero-band h1{max-width:none}.acquisition-page th,.acquisition-page td{min-width:9rem}.acquisition-page .cta{display:block;width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.acquisition-page *,.acquisition-page *::before,.acquisition-page *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

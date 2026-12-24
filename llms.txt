@@ -3,19 +3,18 @@
 > Garcar Enterprise is a Texas-based business offering evidence-based lead follow-up reviews and separately scoped business automation, AI agent workflows, and integration engineering. A code repository or demonstration is not evidence of a live customer deployment.
 
 ## Current defined offer
-- Lead Follow-Up Review: $497 one time, subject to agreed suitability and written scope.
-- Input: one recent, authorized, usable lead export from a customer's existing system; standard scope up to 50 records.
-- Deliverables: prioritized callback/review spreadsheet, concise summary, and written follow-up recommendations.
-- Target: 48 hours after secure receipt of approved usable data, not automatically from checkout.
-- Missing contact or activity records are labeled unknown; they are not proof of an unanswered call.
-- No CRM migration, outbound lead contact, guaranteed additional sales, or guaranteed revenue is included.
+- Free initial lead-response or workflow diagnostic: $0, no credit card or obligation.
+- Start with aggregate workflow details; no customer records or credentials are required for the initial inquiry.
+- Deliverables: a focused findings summary and practical initial recommendations. Missing contact records are unknown, not evidence of unanswered calls.
+- No guaranteed additional sales or revenue.
 - Overview: https://garrettc123.github.io/
-- Blank browser-only lead list preview: https://garrettc123.github.io/callback-preview.html
+- Free browser-only CSV preview: https://garrettc123.github.io/callback-preview.html
 
 ## Optional implementation
-- Callback Clock: separately scoped $2,500 one-time installation, subject to CRM compatibility, access approval, and written agreement.
-- A verified prior $497 review purchase may be credited toward the installation under agreed terms.
-- Review and installation are not recurring subscriptions.
+- After-Hours Lead Catch: $497 one-time setup, after agreed scope, compatibility, testing and customer acceptance.
+- Callback Clock: separately scoped $2,500 one-time installation.
+- Previously paid review credits remain subject to the original written terms; no new paid initial diagnostic is offered.
+- No third-party charges are activated without prior agreement.
 - Scope for DFW contractors: https://garrettc123.github.io/dfw-trades.html
 
 ## Custom engineering
