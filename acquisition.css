@@ -100,3 +100,4 @@
 .acquisition-intake #status {color:#d5c8a2;min-height:1.5em;font-size:.95rem}
 @media(max-width:850px){.hero-layout,.acquisition-intake .intake-layout{grid-template-columns:1fr}.hero-layout{padding:3rem 0}.workflow-visual{max-width:36rem}.process-grid{grid-template-columns:1fr}.preview-callout,.final-cta{align-items:flex-start;flex-direction:column}.acquisition-page .acq-nav{flex-wrap:wrap}}
 @media(max-width:540px){.acq-container{width:calc(100% - 2rem)}.industry-grid{grid-template-columns:1fr}.acquisition-home h1{font-size:clamp(2.55rem,11vw,3.2rem)}.hero-actions{align-items:stretch;flex-direction:column}.workflow-visual{padding:.9rem}.acquisition-page .primary-action,.acquisition-page .secondary-action{max-width:100%;width:100%}.acquisition-page .acq-nav div{gap:.6rem .85rem}.acquisition-page .acq-nav .nav-action{padding:.35rem .6rem}}
+.product-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
