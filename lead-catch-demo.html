@@ -36,6 +36,7 @@ button[disabled]{opacity:.6;cursor:wait}
 .status{margin:0;padding:14px 16px;border-radius:8px;font-size:16px}
 .status.ok{background:#e7f5ee;color:var(--ok);border:1px solid #b7e1cb}
 .status.err{background:#fdecea;color:var(--err);border:1px solid #f5c2bc}
+.status.pending{background:#fff5db;color:#674600;border:1px solid #ead49c}
 .note{margin:18px 0 0;color:var(--muted);font-size:15px}
 a{color:var(--accent)}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
@@ -46,7 +47,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
   <div class="wrap">
     <p class="kicker">After-Hours Lead Catch · live demo</p>
     <h1>Pretend you're a homeowner with a problem at 9 p.m.</h1>
-    <p class="lede">Send a sample request below. Within a couple of minutes your inbox gets the reply your customer would see, plus the alert your phone would get.</p>
+    <p class="lede">Send a sample request below. The demo attempts to send a customer reply and a sample owner alert. Check your inbox to confirm delivery.</p>
   </div>
 </header>
 
@@ -92,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
       <button id="submit" type="submit">Send the sample request</button>
       <p id="status" class="status" role="status" aria-live="polite" hidden></p>
     </form>
-    <p class="note">You get two emails: one sent to you as the homeowner, and one sample of the alert you'd get as the owner. Garrett gets a note that you tried the demo, so he can answer questions. Nothing else is sent and nothing is stored on this page.</p>
+    <p class="note">The demo requests two emails: a sample homeowner reply and a sample owner alert. Garrett also receives a notification of your demo request if processing succeeds. Your submitted information is sent to the workflow provider for processing; this page cannot confirm delivery.</p>
   </div>
 </section>
 
@@ -135,6 +136,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (button.disabled) return;
     var name = field("name").value.trim();
     var email = field("email").value.trim();
     var zip = field("zip").value.trim();
@@ -156,12 +158,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
     button.textContent = "Sending…";
     fetch(HOOK_URL, { method: "POST", mode: "no-cors", body: body })
       .then(function () {
-        show("ok", "Sent. Check " + email + " in the next couple of minutes (and your spam folder, just in case).");
+        // An opaque no-cors response does not establish webhook acceptance or email delivery.
+        show("pending", "Submission attempted. Email delivery is not confirmed. Check " + email + " and your spam folder. If neither demo email arrives, contact gwc2780@gmail.com.");
         form.reset();
-        button.textContent = "Sent";
+        button.textContent = "Submitted — unconfirmed";
       })
       .catch(function () {
-        show("err", "That didn't go through. Check your connection and try again, or email gwc2780@gmail.com.");
+        show("err", "We could not confirm your submission. Check your inbox before retrying to avoid duplicate emails, or contact gwc2780@gmail.com.");
         button.disabled = false;
         button.textContent = "Send the sample request";
       });
