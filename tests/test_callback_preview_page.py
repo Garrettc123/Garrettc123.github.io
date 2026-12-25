@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 class PreviewPageContract(unittest.TestCase):
-    def test_private_browser_only_and_paid_path(self):
+    def test_private_browser_only_and_free_path(self):
         page=(ROOT/"callback-preview.html").read_text()
         self.assertIn('type="file"',page)
         self.assertIn('id="preview-form"',page)
@@ -19,9 +19,11 @@ class PreviewPageContract(unittest.TestCase):
         self.assertIn("/callback-preview.html",homepage)
         self.assertIn("/callback-preview.html",overview)
 
-    def test_contractor_paid_scope_is_not_500_rows(self):
+    def test_contractor_scope_is_free_and_no_customer_upload(self):
         page=(ROOT/"dfw-trades.html").read_text()
-        self.assertIn("up to 50 records.",page)
+        self.assertIn("Free initial diagnostic — $0",page)
+        self.assertIn("Do not include customer lead records",page)
+        self.assertNotIn("buy.stripe.com",page)
         self.assertNotIn("up to 500 records",page)
 
     def test_existing_offer_links_to_preview(self):

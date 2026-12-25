@@ -36,7 +36,7 @@ jobs:
           PY
           node --check /tmp/dfw-intake.js
       - name: Validate local CSV analyzer
-        run: node --test tests/callback-preview.test.mjs tests/lien-notice.test.mjs tests/lead-catch-demo.test.mjs
+        run: node --test tests/callback-preview.test.mjs tests/lien-notice.test.mjs tests/lead-catch-demo.test.mjs tests/callback-clock.test.mjs tests/acquisition-intake.test.mjs tests/diagnostic-intake.test.mjs
       - name: Syntax-check browser-only preview
         shell: bash
         run: |
@@ -51,3 +51,11 @@ jobs:
           Path("/tmp/garcar-preview-inline.mjs").write_text(match.group(1))
           PY
           node --check /tmp/garcar-preview-inline.mjs
+      - name: Syntax-check Callback Clock (static, no server calls)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check callback-clock/app.js
+          node --check callback-clock/analyze.js
+          if grep -n 'fetch(' callback-clock/app.js; then echo 'Callback Clock must make no server calls'; exit 1; fi
+          grep -q 'https://buy.stripe.com/' callback-clock/app.js
