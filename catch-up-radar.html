@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://garrettc123.github.io/catch-up-radar.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch-Up Radar</title>
+<meta name="description" content="Every Monday: the Dallas-Fort Worth companies that started selling before their Texas sales-tax permit existed. For bookkeepers, tax preparers and CPA firms.">
+<style>
+:root{--ink:#14213d;--text:#1d232b;--muted:#5a6672;--paper:#fbf8f2;--card:#ffffff;--line:#e5dfd2;--accent:#d98e2b;--accent-ink:#1b1206;--soft:#f3ede1;--good:#2a7a5f}
+@media (prefers-color-scheme:dark){:root{--ink:#e9edf5;--text:#e3e6ea;--muted:#a3adb8;--paper:#11151c;--card:#181e27;--line:#2a323e;--accent:#e9a54a;--accent-ink:#1b1206;--soft:#1d2430;--good:#5cc29c}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+.brand{font-weight:800;letter-spacing:-.01em;color:var(--ink);font-size:18px;text-decoration:none}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:0}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px;border:0;white-space:nowrap}
+.btn:hover{filter:brightness(1.05)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;padding:56px 0 40px;align-items:center}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:44px;line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin:10px 0 16px}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.01em;color:var(--ink);margin:0 0 12px}
+h3{font-size:17px;color:var(--ink);margin:0 0 6px}
+.lede{font-size:18px;color:var(--text);margin:0 0 22px;max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.note{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mail .from{font-size:12px;color:var(--muted)}.mail .subj{font-weight:700;color:var(--ink);margin:2px 0 12px}
+.mini{width:100%;border-collapse:collapse;font-size:13px}.mini th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+.mini td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.mini td b{color:var(--ink)}
+.q{display:inline-block;min-width:26px;text-align:center;font-weight:800;background:var(--soft);border-radius:6px;padding:1px 6px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:8px 0 48px}
+.stat{padding:18px;border-radius:12px;background:var(--soft)}.stat .n{font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.02em}.stat .l{font-size:14px;color:var(--muted)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.why li{margin:0 0 12px}.why li span{color:var(--muted);font-size:14px}
+.bars .row{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bars .track{background:var(--soft);border-radius:6px;height:16px;overflow:hidden}.bars .fill{background:var(--accent);height:100%;border-radius:6px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.sample{width:100%;border-collapse:collapse;font-size:14px}.sample th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:8px;border-bottom:2px solid var(--line)}
+.sample td{padding:9px 8px;border-bottom:1px solid var(--line)}.scroll{overflow-x:auto}
+.fields{columns:2;column-gap:32px;padding-left:18px}.fields li{margin:0 0 6px;break-inside:avoid}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 0}.three p{margin:0;font-size:15px}
+.opener{margin:20px 0 6px;padding:14px 16px;border-left:4px solid var(--accent);background:var(--soft);border-radius:8px;font-style:italic}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.amount{font-size:56px;font-weight:800;color:var(--ink);letter-spacing:-.03em}.amount small{font-size:18px;color:var(--muted);font-weight:600}
+.check{list-style:none;padding:0;margin:0}.check li{padding:6px 0 6px 26px;position:relative}.check li:before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--good);border-bottom:2.5px solid var(--good);transform:rotate(-45deg)}
+.rules li{margin:0 0 8px}
+.ribbon{background:var(--ink);color:var(--paper);font-size:14px;text-align:center;padding:9px 16px}.ribbon b{color:var(--accent)}.ribbon a{color:var(--paper);font-weight:700}
+.free{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:28px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;padding:8px 0 8px 40px;position:relative}.steps li:before{content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;text-align:center;line-height:28px}
+.math{font-size:15px}.math td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}.math td:last-child{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.cta-bar{position:sticky;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:10px 0;display:none}.cta-bar .wrap{display:flex;gap:10px;justify-content:space-between;align-items:center}
+@media (max-width:860px){.free{grid-template-columns:1fr}.cta-bar{display:block}}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;color:var(--ink)}details p{margin:8px 0 0;color:var(--text)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:13px;color:var(--muted)}
+.src a{color:var(--muted)}
+@media (max-width:860px){.hero,.two,.price,.three{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}.fields{columns:1}}
+@media (max-width:420px){h1{font-size:30px}.stat .n{font-size:26px}.bar .btn{padding:10px 12px;font-size:14px}.mini .hide{display:none}}
+</style>
+</head>
+<body>
+<div class="ribbon" id="ribbon">This week: <b id="ribbonN"></b> DFW companies with sales-tax returns to catch up on. <a href="#free">Get your county's list free</a></div>
+<header><div class="wrap bar">
+  <a class="brand" href="#">Catch-Up Radar<small>by Garcar Enterprise &middot; Alvarado, Texas</small></a>
+  <a class="btn" href="https://buy.stripe.com/28EbJ1bb70hQ9aX9FV43S2K" target="_blank" rel="noopener">Start for $79/mo</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">For DFW bookkeepers, tax preparers and CPA firms</div>
+      <h1>Every Monday: the DFW companies that started selling before their sales-tax permit existed.</h1>
+      <p class="lede">When a company tells the Texas Comptroller its first sale came months before its permit was issued, it likely has returns to catch up on. Catch-Up Radar finds these companies in 10 DFW counties, straight from the Comptroller's public records, and emails you the list each Monday with your county first.</p>
+      <div class="cta">
+        <a class="btn" href="https://buy.stripe.com/28EbJ1bb70hQ9aX9FV43S2K" target="_blank" rel="noopener">Start for $79 a month</a>
+        <a class="btn ghost" href="#free">Get this week's list free</a>
+      </div>
+      <p class="note">Your first list arrives within minutes of subscribing. Cancel anytime. <a href="#sample">See a masked sample</a></p>
+    </div>
+    <div class="card mail" aria-label="Example of the weekly email">
+      <div class="from">Catch-Up Radar &middot; Monday 7:45 AM</div>
+      <div class="subj" id="mailSubject"></div>
+      <table class="mini"><thead><tr><th>Company</th><th class="hide">City</th><th>Selling since</th><th>Quarters due*</th></tr></thead><tbody id="mailRows"></tbody></table>
+      <p class="note" style="margin:10px 0 0">Names masked on this page. Subscribers get full rows.</p>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="two">
+    <div>
+      <h2>Why these companies need you now</h2>
+      <ul class="why">
+        <li><b>A return is due for every period, even with no sales.</b><br><span>An active permit means filing every period, starting from the first sale the company reported.</span></li>
+        <li><b>Each late return costs $50, before any tax.</b><br><span>Unpaid tax adds a 5% penalty, rising to 10% after 30 days, plus interest.</span></li>
+        <li><b>A confusing letter may be on its way.</b><br><span>Sellers who registered with a past first-sale date have received Comptroller notices estimating the tax due plus a $50 penalty for each quarter with no return, as TaxJar has reported.</span></li>
+      </ul>
+      <p>The owner is about to need someone who can explain the notice, file the missing periods and set up the books so it does not happen again. That is a catch-up engagement, and you can be first in line.</p>
+    </div>
+    <div>
+      <h3>Catch-up companies by county</h3>
+      <p class="note" id="windowNote" style="margin:0 0 8px"></p>
+      <div class="bars" id="countyBars"></div>
+      <h3 style="margin-top:22px">Quarterly due dates missed before the permit</h3>
+      <div class="bars" id="qBars"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Scored, cross-checked, ready to send</h2>
+    <div class="three">
+      <div class="card"><h3>Cross-checked against franchise tax</h3><p>Every company is matched to its franchise-tax record by taxpayer number. In the last four weeks <b id="ffN"></b> catch-up companies were also forfeited, which bars a company from suing or defending a suit in a Texas court until it reinstates, and <b id="rbN"></b> had been reinstated before.</p></div>
+      <div class="card"><h3>A Catch-Up Score on every row</h3><p>0 to 100: up to 45 for the size of the gap, 25 if franchise tax is forfeited, 10 for a past reinstatement, 10 for industries that usually sell taxable goods, 5 for more than one location and 5 for a young company. Your county is sorted by it.</p></div>
+      <div class="card"><h3>Best bets, with a first line</h3><p>The top five in your county lead every email, each with an opener built only from the public record: no amounts, no claim of authority. Copy it, sign it, send it.</p></div>
+    </div>
+    <blockquote class="opener" id="exampleOpener"></blockquote>
+    <p class="note" style="margin:0">The top-scored opener from the latest week, company name masked.</p>
+  </section>
+
+  <section id="payback" class="two">
+    <div>
+      <h2>The math is one client</h2>
+      <p>You decide what a new client is worth to your firm. Radar costs $948 a year. If one catch-up engagement in a year brings in more than that, the list has paid for itself, and every company after that is upside.</p>
+      <p class="note">We do not promise fees or close rates. Each row is a lead built from the public record, and you do the selling.</p>
+    </div>
+    <table class="math"><tbody>
+      <tr><td>Catch-up companies across DFW, last 4 weeks</td><td id="m4"></td></tr>
+      <tr><td>Average a week</td><td id="mWeek"></td></tr>
+      <tr><td>Median months selling before the permit</td><td id="mMonths"></td></tr>
+      <tr><td>With 8 or more quarterly due dates missed</td><td id="m8"></td></tr>
+      <tr><td>Radar, per year</td><td>$948</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="sample">
+    <h2>A real week, names masked</h2>
+    <p class="note" style="margin:0 0 12px">Recent rows from the Comptroller's data, one per industry. Subscribers see the full company name, any DBA, entity type, taxpayer number, location address, NAICS code and both dates.</p>
+    <div class="scroll"><table class="sample"><thead><tr><th>Company</th><th>City</th><th>Industry</th><th>Selling since</th><th>Permit issued</th><th>Quarters due*</th></tr></thead><tbody id="sampleRows"></tbody></table></div>
+    <p class="note" style="margin:10px 0 0">* Quarterly due dates that passed between the company's reported first sale and the day its permit was issued. Monthly filers have more periods.</p>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>What is in every row</h2>
+      <ul class="fields">
+        <li>Company name and any DBA</li><li>Entity type (LLC, corporation, partnership)</li><li>Comptroller taxpayer number</li><li>Business location address</li>
+        <li>Industry and NAICS code</li><li>First-sale date the company reported</li><li>Date the permit was issued</li><li>Quarterly due dates missed in between</li><li>Franchise-tax standing and formation year</li><li>Catch-Up Score and flags</li><li>Number of locations</li>
+      </ul>
+      <p class="note">Rows are grouped by county with yours first, and a table pastes straight into Excel or Google Sheets as columns.</p>
+    </div>
+    <div>
+      <h2>How the list is built</h2>
+      <p>Each Monday we pull every sales-tax permit issued in the previous seven days from the Comptroller's <i>Active Sales Tax Permit Holders</i> data, which is public domain and updated daily. We keep a company when its location is in one of the 10 counties, it is a first-time permit holder, and at least one quarterly due date fell between its reported first sale and the permit. The permit date on an existing registration can change, so we also check when the state's file first listed each company. If that was more than 30 days before the permit date, the company is left out. Sole proprietors are left out because their business address is often their home, and gaps over 10 years are dropped as likely re-registrations.</p>
+    </div>
+  </section>
+
+  <section id="free">
+    <div class="free">
+      <div>
+        <h2>Try one week free, unmasked</h2>
+        <p>Before you pay anything, get this week's full list for your county: real company names, addresses, taxpayer numbers, scores and the five best bets with their first line written. One free list per firm.</p>
+        <ol class="steps">
+          <li>Tap the button and name your county and firm.</li>
+          <li>Get the latest week's list for your county by email.</li>
+          <li>Like it? Subscribe and the next one arrives Monday at 7:45 AM.</li>
+        </ol>
+      </div>
+      <div>
+        <a class="btn" id="freeBtn" href="mailto:gwc2780@gmail.com?subject=Catch-Up%20Radar%20free%20list&amp;body=County%3A%20%0AFirm%3A%20%0AName%3A%20%0A%0ASend%20me%20this%20week%27s%20Catch-Up%20Radar%20list%20for%20my%20county.">Email me my free list</a>
+        <p class="note" style="margin:12px 0 0">Opens your email app with the request filled in. Prefer to start now? <a href="https://buy.stripe.com/28EbJ1bb70hQ9aX9FV43S2K" target="_blank" rel="noopener">Subscribe for $79 a month</a> and your first list arrives within minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="price">
+    <div>
+      <h2>One plan. All of DFW.</h2>
+      <div class="amount">$79<small> / month</small></div>
+      <p class="note">Dallas, Tarrant, Collin, Denton, Ellis, Johnson, Kaufman, Parker, Rockwall and Hood counties.</p>
+      <a class="btn" href="https://buy.stripe.com/28EbJ1bb70hQ9aX9FV43S2K" target="_blank" rel="noopener">Start for $79 a month</a>
+    </div>
+    <ul class="check">
+      <li>A new list every Monday at 7:45 AM Central</li>
+      <li>Your first list within minutes of subscribing</li>
+      <li>Your county first, the rest of DFW below it</li>
+      <li>Around <b id="perWeek"></b> companies a week across DFW lately</li>
+      <li>Cancel anytime from the link in every email</li>
+      <li>If a Monday list ever fails to reach you and is not resent, that month is refunded</li>
+    </ul>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Outreach rules we ask you to keep</h2>
+      <ul class="rules">
+        <li>Never say or imply you are the Comptroller or any government office.</li>
+        <li>Do not tell a company it owes a specific amount. You do not know its sales.</li>
+        <li>In every email, include your business address and a working opt-out (CAN-SPAM).</li>
+        <li>Treat each row as a lead, not a verdict. Some owners have already handled it.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <details><summary>Where does the data come from?</summary><p>The Texas Comptroller's Active Sales Tax Permit Holders dataset on data.texas.gov, published as public domain and refreshed daily. Texas law requires the Comptroller to make permit information public.</p></details>
+      <details><summary>Is "quarters due" the full amount of back filing?</summary><p>It is a floor. It counts quarterly due dates from the first-sale date the company reported. Monthly filers have more periods, and some owners report a loose date, so confirm with the owner.</p></details>
+      <details><summary>Why are there no phone numbers or emails?</summary><p>The public dataset does not include them. You get the business location address and the taxpayer number.</p></details>
+      <details><summary>Why are sole proprietors left out?</summary><p>Their business address is often their home, so we list companies only.</p></details>
+      <details><summary>How do I cancel?</summary><p>Every email has a manage link. Cancelling stops renewal and your lists continue to the end of the month you paid for.</p></details>
+    </div>
+  </section>
+</main>
+
+<div class="cta-bar"><div class="wrap"><a class="btn ghost" href="#free">Free list</a><a class="btn" href="https://buy.stripe.com/28EbJ1bb70hQ9aX9FV43S2K" target="_blank" rel="noopener">Start for $79/mo</a></div></div>
+<footer><div class="wrap">
+  <p>Catch-Up Radar is a product of Garcar Enterprise, Alvarado, Texas &middot; (682) 916-3313 &middot; gwc2780@gmail.com. Not affiliated with the Texas Comptroller of Public Accounts. Not tax or legal advice.</p>
+  <p class="src">Sources: <a href="https://data.texas.gov/dataset/Active-Sales-Tax-Permit-Holders/jrea-zgmq" target="_blank" rel="noopener">Active Sales Tax Permit Holders (data.texas.gov)</a> &middot; <a href="https://comptroller.texas.gov/taxes/sales/faq/permit.php" target="_blank" rel="noopener">Comptroller sales tax permit FAQ</a> &middot; <a href="https://www.taxjar.com/blog/08-21-some-texas-online-sellers-receive-alarming-sales-tax-penalty-notification" target="_blank" rel="noopener">TaxJar on Texas penalty notices</a></p>
+  <p id="asOf"></p>
+</div></footer>
+
+<script id="data" type="application/json">{"stats":{"since":"2026-11-23","until":"2026-12-20","latestPermitInData":"2026-12-19","entityOutlets":2757,"firstTimeCompanies":1743,"earlierPermitLeadsRemoved":365,"leads":124,"perWeek":31,"medianMonthsBefore":6,"quartersBuckets":{"1":48,"2-3":55,"4-7":16,"8+":5},"byCounty":{"Collin":28,"Dallas":35,"Denton":18,"Ellis":7,"Hood":1,"Johnson":3,"Kaufman":2,"Parker":2,"Rockwall":2,"Tarrant":26},"byIndustry":{"Manufacturing":6,"Retail":49,"Wholesale trade":3,"Arts & recreation":7,"Construction":12,"Professional services":10,"Real estate & rental":12,"Education":3,"Food & lodging":2,"Health care":1,"Other services":6,"Admin, support & waste services":4,"Transportation & warehousing":2,"Information":6,"Management of companies":1},"franchiseForfeited":8,"reinstatedBefore":8,"onFranchiseFile":118,"medianScore":18,"exampleOpener":"Hi, I noticed T•• K•••• N••• LLC received its Texas sales-tax permit on Dec 19, 2026, and the first sale it reported was in April 2025. Texas expects a return for every period from the first sale, even with no sales, so there may be 6 quarterly returns to catch up on. Its franchise-tax status is also listed as forfeited, which can be fixed in the same clean-up. I help Ellis County businesses get current and stay current. Would a 10-minute call this week help?"},"sample":[{"company":"S••••••• S••• S••••• LLC","city":"Allen","county":"Collin","industry":"Retail","firstSale":"2025-12","permitIssued":"2026-12-19","quarters":4},{"company":"T•• I•••••• LLC","city":"Coppell","county":"Dallas","industry":"Transportation & warehousing","firstSale":"2026-01","permitIssued":"2026-12-19","quarters":3},{"company":"C•••••••• LLC","city":"Roanoke","county":"Denton","industry":"Information","firstSale":"2026-07","permitIssued":"2026-12-19","quarters":1},{"company":"T•• K•••• N••• LLC","city":"Waxahachie","county":"Ellis","industry":"Manufacturing","firstSale":"2025-04","permitIssued":"2026-12-19","quarters":6},{"company":"W••• H••••• I P••••• LLC","city":"Granbury","county":"Hood","industry":"Management of companies","firstSale":"2026-08","permitIssued":"2026-12-18","quarters":1},{"company":"S•••••• R•••••• LLC","city":"Dwg","county":"Tarrant","industry":"Construction","firstSale":"2026-09","permitIssued":"2026-12-18","quarters":1},{"company":"T•••••••• INC.","city":"Lavon","county":"Collin","industry":"Education","firstSale":"2026-09","permitIssued":"2026-12-17","quarters":1},{"company":"N•••••••• LLC","city":"Garland","county":"Dallas","industry":"Food & lodging","firstSale":"2026-01","permitIssued":"2026-12-17","quarters":3}],"week":{"since":"2026-12-14","until":"2026-12-20","latestPermitInData":"2026-12-19","rows":724,"earlierPermitHolders":211,"earlierPermitLeadsRemoved":114,"leads":33,"franchiseForfeited":2,"reinstatedBefore":1}}</script>
+<script>
+(function(){
+  var d = JSON.parse(document.getElementById("data").textContent);
+  var s = d.stats, rows = d.sample;
+  var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function pd(iso){ return M[+iso.slice(5,7)-1] + " " + (+iso.slice(8,10)) + ", " + iso.slice(0,4); }
+  function pm(ym){ return M[+ym.slice(5,7)-1] + " " + ym.slice(0,4); }
+  function el(tag, html){ var e = document.createElement(tag); e.innerHTML = html; return e; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  var share = Math.round(100 * s.leads / s.firstTimeCompanies);
+  var stats = [
+    [s.leads.toLocaleString(), "catch-up companies in the last 4 weeks"],
+    ["~" + s.perWeek, "a week across 10 DFW counties"],
+    [share + "%", "of first-time company registrants"],
+    [s.medianMonthsBefore + " mo", "median time selling before the permit"]
+  ];
+  var st = document.getElementById("stats");
+  stats.forEach(function(x){ st.appendChild(el("div", '<div class="n">' + x[0] + '</div><div class="l">' + x[1] + "</div>")).className = "stat"; });
+  document.getElementById("mailSubject").textContent = "Catch-Up Radar: " + d.week.leads + " DFW companies (" + pd(d.week.since) + " – " + pd(d.week.until) + ")";
+  var mr = document.getElementById("mailRows");
+  rows.slice(0, 4).forEach(function(r){ mr.appendChild(el("tr", "<td><b>" + esc(r.company) + "</b></td><td class=\"hide\">" + esc(r.city) + "</td><td>" + pm(r.firstSale) + "</td><td><span class=\"q\">" + r.quarters + "</span></td>")); });
+  var sr = document.getElementById("sampleRows");
+  rows.forEach(function(r){ sr.appendChild(el("tr", "<td><b>" + esc(r.company) + "</b></td><td>" + esc(r.city) + "</td><td>" + esc(r.industry) + "</td><td>" + pm(r.firstSale) + "</td><td>" + pd(r.permitIssued) + "</td><td><span class=\"q\">" + r.quarters + "</span></td>")); });
+  function bars(id, pairs){
+    var max = Math.max.apply(null, pairs.map(function(p){ return p[1]; })), box = document.getElementById(id);
+    pairs.forEach(function(p){ box.appendChild(el("div", "<span>" + esc(p[0]) + '</span><div class="track"><div class="fill" style="width:' + (100 * p[1] / max).toFixed(1) + '%"></div></div><span class="v">' + p[1] + "</span>")).className = "row"; });
+  }
+  bars("countyBars", Object.keys(s.byCounty).map(function(k){ return [k, s.byCounty[k]]; }).sort(function(a, b){ return b[1] - a[1]; }));
+  bars("qBars", [["1 quarter", s.quartersBuckets["1"]], ["2–3", s.quartersBuckets["2-3"]], ["4–7", s.quartersBuckets["4-7"]], ["8 or more", s.quartersBuckets["8+"]]]);
+  document.getElementById("windowNote").textContent = "Permits issued " + pd(s.since) + " – " + pd(s.until);
+  document.getElementById("perWeek").textContent = s.perWeek;
+  document.getElementById("ribbonN").textContent = d.week.leads;
+  document.getElementById("m4").textContent = s.leads.toLocaleString();
+  document.getElementById("mWeek").textContent = "~" + s.perWeek;
+  document.getElementById("mMonths").textContent = s.medianMonthsBefore;
+  document.getElementById("m8").textContent = s.quartersBuckets["8+"];
+  document.getElementById("ffN").textContent = s.franchiseForfeited;
+  document.getElementById("rbN").textContent = s.reinstatedBefore;
+  document.getElementById("exampleOpener").textContent = "\u201c" + s.exampleOpener + "\u201d";
+  document.getElementById("asOf").textContent = "Figures computed from Comptroller data through " + pd(s.latestPermitInData) + ".";
+})();
+</script>
+</body>
+</html>

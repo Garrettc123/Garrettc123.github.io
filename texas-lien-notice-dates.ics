@@ -1,0 +1,345 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Garcar Enterprise//Texas lien notice dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Texas lien notice dates
+BEGIN:VEVENT
+UID:lien-2026-09-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:One week left: lien notices for unpaid September 2026 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2026-09-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Mail today: lien notices for unpaid September 2026 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2026-10-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:One week left: lien notices for unpaid October 2026 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2026-10-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Mail today: lien notices for unpaid October 2026 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2026-11-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:One week left: lien notices for unpaid November 2026 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2026-11-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Mail today: lien notices for unpaid November 2026 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2026-12-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:One week left: lien notices for unpaid December 2026 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2026-12-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Mail today: lien notices for unpaid December 2026 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-01-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:One week left: lien notices for unpaid January 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-01-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Mail today: lien notices for unpaid January 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-02-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:One week left: lien notices for unpaid February 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-02-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:Mail today: lien notices for unpaid February 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-03-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
+SUMMARY:One week left: lien notices for unpaid March 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-03-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Mail today: lien notices for unpaid March 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-04-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+SUMMARY:One week left: lien notices for unpaid April 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-04-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:Mail today: lien notices for unpaid April 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-05-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:One week left: lien notices for unpaid May 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-05-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+SUMMARY:Mail today: lien notices for unpaid May 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-06-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270908
+DTEND;VALUE=DATE:20270909
+SUMMARY:One week left: lien notices for unpaid June 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-06-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Mail today: lien notices for unpaid June 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-07-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+SUMMARY:One week left: lien notices for unpaid July 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-07-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Mail today: lien notices for unpaid July 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-08-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20271108
+DTEND;VALUE=DATE:20271109
+SUMMARY:One week left: lien notices for unpaid August 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-08-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+SUMMARY:Mail today: lien notices for unpaid August 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-09-week@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20271208
+DTEND;VALUE=DATE:20271209
+SUMMARY:One week left: lien notices for unpaid September 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lien-2027-09-due@garrettc123.github.io
+DTSTAMP:20261208T180000Z
+DTSTART;VALUE=DATE:20271215
+DTEND;VALUE=DATE:20271216
+SUMMARY:Mail today: lien notices for unpaid September 2027 work
+DESCRIPTION:For Texas subs and suppliers on private commercial jobs. Che
+ ck your unpaid invoices free: https://garrettc123.github.io/lien-notices
+ .html?ref=calendar\n\nNot a substitute for the advice of an attorney. Ho
+ mes\, government jobs and retainage have different dates.
+URL:https://garrettc123.github.io/lien-notices.html?ref=calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

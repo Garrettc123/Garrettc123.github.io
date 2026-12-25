@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101c2c">
+<title>Subcontractor Invoice and Retainage Tracker, $19 | Garcar</title>
+<meta name="description" content="A simple spreadsheet for subcontractors. See who owes you, how late they are, and who to call first. Excel and Google Sheets. $19 one time.">
+<link rel="canonical" href="https://garrettc123.github.io/get-paid-tracker.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/theme.css">
+<style>body{font-size:17px}.hero-band .inner{max-width:58rem;padding:2rem 1.15rem}.hero-band h1{font-size:clamp(2.1rem,7vw,3.6rem);max-width:20ch}.hero-band .lede{max-width:44ch;font-size:1.25rem}.wrap{padding-top:1rem}.sheet{padding:1.2rem}p,li{font-size:1.1rem}h2{font-size:1.75rem}img.shot{width:100%;height:auto;display:block;border:1px solid var(--line)}[hidden]{display:none!important}.err{color:#ffb4a8;font-weight:600}</style>
+</head>
+<body>
+<div class="bar">For subcontractors and trades</div>
+<header class="hero-band"><div class="inner">
+<section id="thanks" hidden><h1>Thank you. Here's your tracker.</h1><p><button type="button" id="get">Download the tracker</button></p><p class="muted">It's a zip file with two spreadsheets. Open "Get-Paid Tracker" in Excel, or upload it to Google Sheets. Save this page's link if you want to download it again.</p><p id="err" class="err" role="alert"></p></section>
+<section id="pitch"><h1>Know who owes you. Know who to call first.</h1><p class="lede">A simple invoice and retainage tracker for subcontractors. $19, one time.</p><p><a class="cta buy" href="#">Get the tracker for $19</a></p><p class="muted note-closed" hidden>Checkout is not open yet.</p></section>
+</div></header>
+<div class="wrap"><div class="sheet"><main>
+<img class="shot" src="/media/get-paid-tracker.jpg" alt="The tracker's dashboard with example numbers: total owed, past due, retainage held, and a chart of money owed by age" width="1200" height="900">
+<h2>What you get</h2>
+<ul><li>A dashboard with the 10 invoices to chase first</li><li>An invoice tracker that works out due dates and days late, with room for 300</li><li>A retainage tracker, so the money held back doesn't get forgotten</li><li>5 ready-to-send messages, from a friendly nudge to a firm request</li><li>A filled-in example</li></ul>
+<h2>How it works</h2>
+<ol><li>Type your unpaid invoices into the gold cells.</li><li>Open the dashboard each Monday.</li><li>Work down the list, and copy the matching message.</li></ol>
+<p>Works in Microsoft Excel and Google Sheets. No subscription. For use in your own business.</p>
+<div class="price" id="price"><p><strong>$19</strong> one time, instant download.</p><p><a class="cta buy" href="#">Get the tracker for $19</a></p></div>
+<p>On a private commercial job in Texas? <a href="/lien-notices.html?ref=tracker">Check your lien notice dates free</a>.</p>
+<p class="muted">This is a tracking tool, not legal or accounting advice. Garcar Enterprise, Alvarado, Texas. Trouble with a purchase? <a href="mailto:gwc2780@gmail.com?subject=Get-Paid%20Tracker">gwc2780@gmail.com</a></p>
+</main></div></div>
+<script>
+const CHECKOUT_URL="https://buy.stripe.com/eVq8wPenj0hQ5YLcS743S2G";
+// The download is encrypted. The key is only in the address Stripe sends buyers to, after the #.
+const $=id=>document.getElementById(id), key=location.hash.slice(1)||new URLSearchParams(location.search).get("k")||"";
+document.querySelectorAll(".buy").forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL;else a.hidden=true;});
+document.querySelector(".note-closed").hidden=!!CHECKOUT_URL;
+if(/^[\w-]{22}$/.test(key)){$("thanks").hidden=false;$("pitch").hidden=$("price").hidden=true;}
+$("get").onclick=async()=>{
+  $("err").textContent="";$("get").disabled=true;$("get").textContent="Preparing your download...";
+  try{
+    const r=await fetch("/assets/get-paid-tracker.bin",{signal:AbortSignal.timeout(30000)});if(!r.ok)throw 0;
+    const data=new Uint8Array(await r.arrayBuffer()), raw=Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")+"=="),c=>c.charCodeAt(0));
+    const k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+    const zip=await crypto.subtle.decrypt({name:"AES-GCM",iv:data.slice(0,12)},k,data.slice(12));
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([zip],{type:"application/zip"}));a.download="Get-Paid-Tracker.zip";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }catch{$("err").textContent="The download didn't work. Try again, or email gwc2780@gmail.com from the address you paid with and we'll send it to you.";}
+  $("get").disabled=false;$("get").textContent="Download the tracker";
+};
+</script>
+</body></html>
