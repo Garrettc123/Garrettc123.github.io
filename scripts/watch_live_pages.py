@@ -3,7 +3,9 @@
 
 For each page: the page must answer 2xx, the exact checkout link must still be
 in the page (or in the script that holds it), and the checkout link itself must
-answer 2xx. Each check is tried 3 times, 20 seconds apart, before it counts as
+answer 2xx. Note: buy.stripe.com serves the same page shell for every link,
+active or not, so this proves Stripe Checkout is reachable, not that a link is
+still switched on in Stripe. Each check is tried 3 times, 20 seconds apart, before it counts as
 a failure, so a single slow response does not raise an alert.
 
 Writes a Markdown report to the file named by REPORT_PATH and sets the
