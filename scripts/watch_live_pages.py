@@ -70,7 +70,19 @@ def check_once(page_url, holder_url, link):
     return None
 
 
+def describe(url):
+    import re
+    status, body = fetch(url)
+    title = re.search(r"<title[^>]*>([^<]*)", body or "")
+    return f"{status} len={len(body or '')} title={title.group(1).strip() if title else None!r}"
+
+
 def main():
+    if os.environ.get("DIAGNOSE") == "true":
+        for _, _, _, link in PAGES:
+            if link:
+                print("diag", link[-6:], describe(link))
+        print("diag bogus", describe("https://buy.stripe.com/00000000000000000000000"))
     pages = list(PAGES)
     if os.environ.get("SIMULATE_FAILURE") == "true":
         pages.append(("Test page (made-up address, to test the alert)",

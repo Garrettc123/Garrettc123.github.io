@@ -12,6 +12,10 @@ on:
         description: 'Add a made-up page address so the check fails (tests the alert)'
         type: boolean
         default: false
+      diagnose:
+        description: 'Print what each Stripe checkout link returns'
+        type: boolean
+        default: false
 permissions:
   contents: read
   issues: write
@@ -30,6 +34,7 @@ jobs:
         id: check
         env:
           SIMULATE_FAILURE: ${{ inputs.simulate_failure && 'true' || 'false' }}
+          DIAGNOSE: ${{ inputs.diagnose && 'true' || 'false' }}
           REPORT_PATH: ${{ runner.temp }}/report.md
         run: python3 scripts/watch_live_pages.py
       - name: Open, update or close the alert issue
