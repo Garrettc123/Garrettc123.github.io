@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RHNS engine: answers you can check | Garrett Carrol</title>
+<meta name="description" content="A reasoning engine that finds a program explaining the examples, checks it independently, and abstains when the check fails. Runs in your browser on real ARC-AGI-1 puzzles.">
+<link rel="icon" href="assets/favicon.svg">
+<style>
+:root{--ink:#14202b;--soft:#4d5b68;--line:#d5dce2;--red:#c0271d;--green:#1d6b3a;--go:#0f5c8c;--amber:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:36px 20px 56px}
+h1{font-size:clamp(32px,7vw,44px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+h2{font-size:23px;margin:42px 0 10px}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 14px}
+.small{font-size:16px;color:var(--soft)}
+button{font:inherit;font-weight:700;background:var(--go);color:#fff;border:0;border-radius:8px;padding:12px 20px;cursor:pointer}
+button:disabled{opacity:.55;cursor:progress}
+button:focus-visible,select:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
+select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+.pairs{display:flex;flex-wrap:wrap;gap:18px;margin:12px 0}
+.pair{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.arrow{color:var(--soft);font-size:20px}
+.grid{display:grid;gap:1px;background:#555;border:1px solid #555;width:max-content}
+.grid i{display:block;width:var(--c);height:var(--c)}
+.label{font-size:13px;color:var(--soft);margin:0 0 4px}
+.box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.verdict{font-weight:800;font-size:20px}
+.APPROVED{color:var(--green)}.BLOCKED{color:var(--red)}.FLAGGED{color:var(--amber)}
+code{font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f3f5f7;padding:2px 5px;border-radius:4px;word-break:break-word}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:700}td.n{text-align:right;white-space:nowrap}
+ul{padding-left:22px}li{margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>A reasoning engine that shows its work, or stays quiet</h1>
+<p>Give it a few examples. It searches for a short program that turns every example input into its output, replays that program independently, and answers only if the replay passes. If nothing fits, it says so instead of guessing.</p>
+<p class="small">Everything below runs on your device. The page downloads the engine (about 3&nbsp;MB) and a Python runtime the first time you press a button, so the first run takes a little while.</p>
+
+<h2>Try it on real ARC-AGI-1 puzzles</h2>
+<p>These are 12 puzzles from the ARC-AGI-1 public evaluation set, the harder of its two public sets. The engine solved 10 of them in our benchmark run and found nothing for the other 2. Across all 400 puzzles in that set, it solves 32.</p>
+<div class="row">
+<label for="pick" class="small">Puzzle</label>
+<select id="pick"></select>
+<button id="solve" type="button">Solve it</button>
+</div>
+<div id="examples"></div>
+<div id="result" aria-live="polite"></div>
+
+<h2>Plans that follow the rules</h2>
+<p>The same rule applies to planning. Here the goal is a drafted proposal for a new lead. Sending an email directly is the cheapest route, but the policy gate does not allow sending email, so the planner has to find another way.</p>
+<div class="box">
+<p class="label">Available steps</p>
+<ul id="ops" class="small"></ul>
+</div>
+<div class="row"><button id="plan" type="button">Plan it</button></div>
+<div id="planresult" aria-live="polite"></div>
+
+<h2>Measured results</h2>
+<p>Every puzzle gets a budget of 2,000 search steps and one attempt.</p>
+<table>
+<thead><tr><th>Test</th><th class="n">Solved</th><th class="n">Wrong answers</th></tr></thead>
+<tbody>
+<tr><td>420 new puzzles built from the engine's own operations</td><td class="n">96.2%</td><td class="n">3</td></tr>
+<tr><td>Same puzzles, the repository's earlier tree search (LATS)</td><td class="n">39.3%</td><td class="n">1</td></tr>
+<tr><td>ARC-AGI-1 public training set (400, easier)</td><td class="n">20.75%</td><td class="n">4</td></tr>
+<tr><td>ARC-AGI-1 public evaluation set (400, harder)</td><td class="n">8.0%</td><td class="n">2</td></tr>
+</tbody>
+</table>
+<p>For scale, the 2020 Kaggle winner <a href="https://arcprize.org/blog/introducing-arc-agi-public-leaderboard">scores 39%</a> on the public evaluation set, and the best current systems <a href="https://arxiv.org/pdf/2603.13372">reach 93.0%</a> on ARC-AGI-1. Before learned rules were added, the evaluation score was 1.75%. The rules were developed on the training set only, and the evaluation set was scored once at the end. This engine is still not competitive on ARC. The 96.2% figure uses puzzles made from the engine's own operations, so it shows the parts work together. It does not measure general reasoning.</p>
+
+<h2>What it is, and what it isn't</h2>
+<ul>
+<li>It searches over 131 grid operations, guided by a small trained model, and splits a puzzle by colour when one program can't explain it.</li>
+<li>When no program fits, it learns a rule from the examples: a lookup of each output cell from what surrounds the input cell, a combination of the input's two halves, a tiling, or one object cut out. A rule is used only if it reproduces every example and has seen every test cell's evidence before.</li>
+<li>"Approved" means the program reproduces every example and the programs that fit agree on the answer. It is not a promise that the answer is right.</li>
+<li>The planner is only as good as the steps it is given. It can't check that they describe the real world.</li>
+<li>It never acts. It returns answers and plans, and nothing else.</li>
+</ul>
+<p class="small">Source, tests and the command that reproduces every number: <a href="https://github.com/Garrettc123/RHNS-Architecture">github.com/Garrettc123/RHNS-Architecture</a> (engine version <span id="ver">546a575</span>). Puzzles from <a href="https://github.com/fchollet/ARC-AGI">ARC-AGI</a> by François Chollet, Apache License 2.0.</p>
+
+<footer>
+<p><strong>Garrett Carrol</strong><br>Garcar Enterprise<br>60 Live Oak Street, Alvarado, TX 76009</p>
+</footer>
+</main>
+<script>
+const COLORS = ["#000000","#0074D9","#FF4136","#2ECC40","#FFDC00","#AAAAAA","#F012BE","#FF851B","#7FDBFF","#870C25"];
+const NAMES = {rot90:"turn 90° clockwise",rot180:"turn 180°",rot270:"turn 90° anticlockwise",flip_h:"flip left-right",flip_v:"flip top-bottom",transpose:"transpose",anti_transpose:"anti-transpose",crop_bbox:"crop to content",scale2:"double the size",tile_h:"repeat to the right",tile_v:"repeat below",mirror_h:"add a mirror image to the right",mirror_v:"add a mirror image below",half_left:"keep left half",half_right:"keep right half",half_top:"keep top half",half_bottom:"keep bottom half",trim:"trim the outer border",sym_h:"make left-right symmetric",sym_v:"make top-bottom symmetric",fill_holes:"fill holes",hollow:"hollow out shapes",keep_largest:"keep largest shape",drop_largest:"remove largest shape"};
+const BUDGET = 2000;
+const VERB = (op) => op === "send_email" ? "email" : op.replace(/_/g, " ");
+const $ = (id) => document.getElementById(id);
+let tasks = [], solvedIds = [];
+
+const worker = new Worker("rhns-engine/worker.js");
+let seq = 0; const pending = new Map();
+worker.onmessage = (e) => { const p = pending.get(e.data.id); if (!p) return; pending.delete(e.data.id); e.data.ok ? p.resolve(e.data.result) : p.reject(new Error(e.data.error)); };
+function ask(kind, payload) { return new Promise((resolve, reject) => { const id = ++seq; pending.set(id, {resolve, reject}); worker.postMessage({id, kind, payload}); }); }
+
+function gridEl(g, cell) {
+  const el = document.createElement("div");
+  el.className = "grid";
+  const w = g[0].length;
+  const c = cell || Math.max(6, Math.min(22, Math.floor(170 / Math.max(w, g.length))));
+  el.style.gridTemplateColumns = `repeat(${w}, ${c}px)`;
+  el.style.setProperty("--c", c + "px");
+  for (const row of g) for (const v of row) { const i = document.createElement("i"); i.style.background = COLORS[v]; el.appendChild(i); }
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", `${g.length} by ${w} grid`);
+  return el;
+}
+function pairEl(a, b, labelA, labelB) {
+  const wrap = document.createElement("div"); wrap.className = "pair";
+  const l = document.createElement("div"), r = document.createElement("div");
+  l.innerHTML = `<p class="label">${labelA}</p>`; l.appendChild(gridEl(a));
+  r.innerHTML = `<p class="label">${labelB}</p>`; r.appendChild(b ? gridEl(b) : document.createTextNode("?"));
+  const arrow = document.createElement("span"); arrow.className = "arrow"; arrow.textContent = "→";
+  wrap.append(l, arrow, r); return wrap;
+}
+function showTask(t) {
+  const box = $("examples"); box.innerHTML = "";
+  const h = document.createElement("h3"); h.textContent = `Examples (${t.train.length})`; box.appendChild(h);
+  const pairs = document.createElement("div"); pairs.className = "pairs";
+  t.train.forEach((p, k) => pairs.appendChild(pairEl(p.input, p.output, `input ${k + 1}`, `output ${k + 1}`)));
+  box.appendChild(pairs);
+  const q = document.createElement("h3"); q.textContent = "Test: what should come out?"; box.appendChild(q);
+  const qs = document.createElement("div"); qs.className = "pairs";
+  t.test.forEach((p) => qs.appendChild(pairEl(p.input, null, "test input", "answer")));
+  box.appendChild(qs);
+  $("result").innerHTML = "";
+}
+function opName(op) {
+  if (NAMES[op]) return NAMES[op];
+  let m = op.match(/^recolor_(\d)_(\d)$/); if (m) return `recolour ${m[1]} → ${m[2]}`;
+  m = op.match(/^roll_(\w+)$/); if (m) return `shift ${m[1]} (wrapping round)`;
+  m = op.match(/^gravity_(\w+)$/); if (m) return `drop cells ${m[1]}`;
+  m = op.match(/^keep_(\d)$/); if (m) return `keep colour ${m[1]}`;
+  return op.replace(/_/g, " ");
+}
+const RULES = {colour: "the cell's colour", enclosed: "whether the cell is enclosed", size: "the size of the cell's object",
+  n4: "the four neighbours", n8: "all eight neighbours", rowcol: "the colours in the cell's row and column",
+  rays4: "the first colour seen in each direction", rays8: "the first colour seen in eight directions",
+  mod2: "the cell's position in a 2 by 2 pattern", mod3: "the cell's position in a 3 by 3 pattern", count8: "how many neighbours of each colour"};
+const TILE = {id: "as is", flip_h: "mirrored", flip_v: "upside down", rot180: "turned 180°", rot90: "turned right",
+  rot270: "turned left", transpose: "transposed", anti_transpose: "anti-transposed", empty: "empty"};
+const PICK = {"odd colour": "the one whose colours no other object has", "odd shape": "the one whose shape no other object has"};
+function describeRule(spec) {
+  const f = spec.features;
+  if (f === "halves") return `combine the ${spec.how === "lr" ? "left and right" : "top and bottom"} halves cell by cell (a rule of ${spec.table.length} cases)`;
+  if (f === "pick") return `cut out ${PICK[spec.select] ? "the object " + PICK[spec.select].replace(/^the one /, "") : "the " + spec.select + " object"}`;
+  if (f === "tiles") return spec.kind === "blocks" ? `make each cell a ${spec.k[0]} by ${spec.k[1]} block`
+    : spec.kind === "tiles" ? `a ${spec.k[0]} by ${spec.k[1]} grid of copies, row by row: ${spec.tiles.map(r => r.map(t => TILE[t] || t).join(", ")).join("; ")}`
+    : `put a copy of the grid wherever a cell is ${spec.kind === "self" ? "filled" : "empty"}`;
+  if (f === "atoms") return `look up each cell from ${spec.atoms.join(", ")} (a rule of ${spec.table.length} cases)`;
+  const parts = f.replace(/^rel:/, "").split("+").map(p => RULES[p] || p.replace(/r$/, " (as colour relations)"));
+  return `look up each cell from ${parts.join(" and ")} (a rule of ${spec.table.length} cases)`;
+}
+function shortProgram(program) {
+  if (program[0] !== "rule") return JSON.stringify(program);
+  const spec = Object.fromEntries(Object.entries(program[2]).filter(([k]) => k !== "table"));
+  if (program[2].table) spec.table = `${program[2].table.length} entries`;
+  return JSON.stringify(["rule", program[1], spec]);
+}
+function describe(program) {
+  if (!program) return "";
+  if (program[0] === "rule") return (program[1].length ? program[1].map(opName).join(" → ") + " → " : "") + describeRule(program[2]);
+  if (program[0] === "seq") return program[1].length ? program[1].map(opName).join(" → ") : "leave it as it is";
+  const parts = Object.entries(program[2]).map(([c, p]) => `colour ${c}: ${describe(p)}`);
+  return "split by colour, then " + parts.join("; ");
+}
+function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+async function solve() {
+  const t = tasks[$("pick").selectedIndex];
+  const btn = $("solve"); btn.disabled = true;
+  const out = $("result");
+  out.innerHTML = `<div class="box">Loading the engine and searching. The first run downloads it, which can take 10 to 30 seconds.</div>`;
+  try {
+    const r = await ask("solve", {task: {train: t.train, test: t.test.map(p => ({input: p.input}))}, budget: BUDGET});
+    const box = document.createElement("div"); box.className = "box";
+    const v = document.createElement("p"); v.className = "verdict " + r.verdict;
+    v.textContent = r.verdict === "APPROVED" ? "Approved" : r.verdict === "FLAGGED" ? "Flagged" : "No answer";
+    box.appendChild(v);
+    const meta = document.createElement("p"); meta.className = "small";
+    meta.textContent = `${r.steps.toLocaleString()} of ${BUDGET.toLocaleString()} search steps, ${(r.ms / 1000).toFixed(1)} s on this device.`;
+    if (r.verdict === "APPROVED") {
+      const prog = document.createElement("p");
+      prog.innerHTML = `${r.program[0] === "rule" ? "Rule learned from the examples" : "Program that explains every example"}: <strong></strong><br><code></code>`;
+      prog.querySelector("strong").textContent = describe(r.program);
+      prog.querySelector("code").textContent = shortProgram(r.program);
+      box.append(prog, meta);
+      const pairs = document.createElement("div"); pairs.className = "pairs";
+      let right = true;
+      t.test.forEach((p, k) => { pairs.appendChild(pairEl(p.input, r.outputs[k], "test input", "engine's answer")); right = right && same(r.outputs[k], p.output); });
+      box.appendChild(pairs);
+      const check = document.createElement("p");
+      check.innerHTML = right ? `<strong class="APPROVED">Matches the official answer.</strong>` : `<strong class="BLOCKED">Does not match the official answer.</strong> The program fits every example but generalises the wrong way.`;
+      box.appendChild(check);
+    } else {
+      const why = document.createElement("p");
+      why.textContent = r.verdict === "FLAGGED"
+        ? "Several programs fit every example but disagree on the answer, so it does not commit to one."
+        : "No program within its operations fits every example inside the step budget, and no rule it can learn covers the test, so it gives no answer rather than a guess.";
+      box.append(why, meta);
+    }
+    out.innerHTML = ""; out.appendChild(box);
+  } catch (err) {
+    out.innerHTML = `<div class="box BLOCKED">The engine couldn't run here: ${String(err.message).replace(/[<>&]/g, "")}</div>`;
+  } finally { btn.disabled = false; }
+}
+
+const PROBLEM = {
+  facts: ["lead_received"], goal: ["proposal_drafted"],
+  operators: [
+    {id: "qualify", operation: "classify", target: "lead", needs: ["lead_received"], adds: ["qualified"]},
+    {id: "price", operation: "calculate", target: "quote", needs: ["qualified"], adds: ["priced"]},
+    {id: "draft", operation: "draft", target: "proposal", needs: ["priced"], adds: ["proposal_drafted"]},
+    {id: "email", operation: "send_email", target: "customer", needs: ["lead_received"], adds: ["proposal_drafted"], cost: 0.1},
+  ],
+};
+function showOps() {
+  $("ops").innerHTML = PROBLEM.operators.map(o => `<li><code>${o.id}</code>: ${VERB(o.operation)} the ${o.target} (needs ${o.needs.join(", ").replace(/_/g, " ")}; cost ${o.cost ?? 1})</li>`).join("");
+}
+async function plan() {
+  const btn = $("plan"); btn.disabled = true;
+  const out = $("planresult");
+  out.innerHTML = `<div class="box">Planning…</div>`;
+  try {
+    const r = await ask("plan", PROBLEM);
+    const steps = (r.plan || []).map((s, k) => `<li>${k + 1}. <code>${s.operator}</code>: ${VERB(s.operation)} the ${s.target}</li>`).join("");
+    const excluded = (r.excluded_operators || []).map(o => `<code>${o.id}</code>`).join(", ");
+    out.innerHTML = `<div class="box"><p class="verdict ${r.verdict}">${r.verdict === "APPROVED" ? "Approved plan" : "No permitted plan"}</p>
+      <ul style="list-style:none;padding:0">${steps}</ul>
+      <p class="small">Left out by the policy gate before planning: ${excluded || "none"}. Cost ${r.cost ?? "n/a"}. A plan is a proposal only; nothing was carried out.</p></div>`;
+  } catch (err) {
+    out.innerHTML = `<div class="box BLOCKED">The planner couldn't run here: ${String(err.message).replace(/[<>&]/g, "")}</div>`;
+  } finally { btn.disabled = false; }
+}
+
+fetch("rhns-engine/tasks.json").then(r => r.json()).then(d => {
+  tasks = d.tasks; solvedIds = d.solved_in_benchmark;
+  $("pick").innerHTML = tasks.map((t, k) => `<option>${k + 1}. Puzzle ${t.id}</option>`).join("");
+  showTask(tasks[0]);
+});
+$("pick").addEventListener("change", () => showTask(tasks[$("pick").selectedIndex]));
+$("solve").addEventListener("click", solve);
+$("plan").addEventListener("click", plan);
+showOps();
+</script>
+</body>
+</html>

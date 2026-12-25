@@ -10,7 +10,10 @@ class SalesPageContract(unittest.TestCase):
         cls.content = PAGE.read_text(encoding="utf-8")
 
     def test_canonical_offer_and_contact(self):
-        self.assertIn("$497 one-time review", self.content)
+        self.assertIn("Free initial diagnostic — $0", self.content)
+        self.assertIn("Garcar free diagnostic request", self.content)
+        self.assertNotIn("buy.stripe.com", self.content)
+        self.assertNotIn("garcar-customer-acquisition-production.up.railway.app", self.content)
         self.assertIn("mailto:gwc2780@gmail.com", self.content)
         self.assertIn('id="scope-request"', self.content)
         self.assertIn('id="request"', self.content)
