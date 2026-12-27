@@ -1,0 +1,47 @@
+name: Railway service watch
+# Checks that the Railway services customers depend on are answering. On a
+# failure it opens ONE issue that mentions the owner, which GitHub emails. It
+# stays quiet while the outage lasts and closes the issue on recovery.
+# GitHub often runs hourly jobs several hours late, so this is a backstop for
+# the faster crash alerts that Railway sends itself.
+# A push only runs the tests and prints the result. It never sends an alert.
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/watch_services.py
+      - tests/test_watch_services.py
+      - .github/workflows/railway-service-watch.yml
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: railway-service-watch-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the check itself
+        if: github.event_name == 'push'
+        run: python3 -m unittest discover -s tests -p 'test_watch_services.py' -v
+      - name: Check the services
+        id: check
+        env:
+          REPORT_PATH: ${{ runner.temp }}/report.md
+        run: python3 scripts/watch_services.py
+      - name: Open, update or close the alert issue
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          FAILED: ${{ steps.check.outputs.failed }}
+          REPORT_PATH: ${{ runner.temp }}/report.md
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash scripts/service_alert_issue.sh
