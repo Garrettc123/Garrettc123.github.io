@@ -23,6 +23,7 @@ select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
 .pairs{display:flex;flex-wrap:wrap;gap:18px;margin:12px 0}
 .pair{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.pair.below{flex-direction:column;align-items:flex-start}
 .arrow{color:var(--soft);font-size:20px}
 .grid{display:grid;gap:1px;background:#555;border:1px solid #555;width:max-content}
 .grid i{display:block;width:var(--c);height:var(--c)}
@@ -109,7 +110,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
 <tr><td>ARC-AGI-2 evaluation, 120 much harder puzzles, the full engine</td><td class="n" data-l="Best guess right">3 (2.5%)</td><td class="n" data-l="One of two right">3 (2.5%)</td><td class="n" data-l="Approved answers that are right">2 of 3</td></tr>
 </tbody>
 </table>
-<p>For scale, the 2020 Kaggle winner <a href="https://arcprize.org/blog/introducing-arc-agi-public-leaderboard">scores 39%</a> on the ARC-AGI-1 evaluation set, and we found no higher published score there for a system that, like this one, searches for rules and trains nothing. The best AI models <a href="https://arxiv.org/abs/2603.13372">score above 90%</a> on ARC-AGI-1. These are our own measurements on public puzzles. Nobody has verified them on a private set, but you can check the first row with the button above.</p>
+<p>For scale, the 2020 Kaggle winner <a href="https://arcprize.org/blog/introducing-arc-agi-public-leaderboard">scores 39%</a> on the ARC-AGI-1 evaluation set, and we found no higher published score there for a solver that, like this one, searches for rules instead of using a trained model. The best AI models <a href="https://arxiv.org/abs/2603.13372">score above 90%</a> on ARC-AGI-1. These are our own measurements on public puzzles. Nobody has verified them on a private set, but you can check the first row with the button above.</p>
 
 
 <h2>What it is, and what it isn't</h2>
@@ -120,7 +121,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
 <li>It is far behind the best AI models on this test. What it offers instead is a small program that runs anywhere, costs nothing per answer, and can show exactly why it answered.</li>
 <li>This page runs the engine's picture search alone. The full engine tries two other methods as well.</li>
 </ul>
-<p class="small">Source, tests and the commands that reproduce every number: <a href="https://github.com/Garrettc123/RHNS-Architecture">github.com/Garrettc123/RHNS-Architecture</a> (engine version <span id="ver">ed4241b</span>). The puzzles are from <a href="https://github.com/fchollet/ARC-AGI">fchollet/ARC-AGI</a>, used under the Apache License 2.0.</p>
+<p class="small">Source, tests and the commands that reproduce every number: <a href="https://github.com/Garrettc123/RHNS-Architecture">github.com/Garrettc123/RHNS-Architecture</a> (engine version <span id="ver">67f63db</span>). The puzzles are from <a href="https://github.com/fchollet/ARC-AGI">fchollet/ARC-AGI</a>, used under the Apache License 2.0.</p>
 
 <footer>
 <p><strong>Garrett Carrol</strong><br>Garcar Enterprise<br>60 Live Oak Street, Alvarado, TX 76009</p>
@@ -154,10 +155,12 @@ const askPieces = connect("rhns-engine/pieces-worker.js", (task) => ({task}));
 const askPlanner = connect("rhns-engine/planner-worker.js", (payload) => ({payload}));
 
 /* ---- drawing grids ---- */
+const fit = (g, room) => Math.max(2, Math.min(22, Math.floor((room - g[0].length) / Math.max(g[0].length, g.length)))); // size of one square
+const half = () => Math.min(150, Math.floor((innerWidth - 140) / 2)); // room for a grid when two share a line
+const tiny = (g) => fit(g, half()) < 4; // on a phone: such a grid gets a line of its own
 function gridEl(g, cell) {
   const box = el("div", "grid"), w = g[0].length;
-  const room = Math.min(150, Math.floor((innerWidth - 140) / 2)); // two grids side by side inside a box, also on a phone
-  const c = cell || Math.max(3, Math.min(22, Math.floor((room - w) / Math.max(w, g.length))));
+  const c = cell || fit(g, tiny(g) ? Math.min(220, innerWidth - 110) : half());
   box.style.gridTemplateColumns = `repeat(${w}, ${c}px)`;
   box.style.setProperty("--c", c + "px");
   for (const row of g) for (const v of row) { const i = document.createElement("i"); i.style.background = COLORS[v]; box.appendChild(i); }
@@ -166,10 +169,10 @@ function gridEl(g, cell) {
   return box;
 }
 function pairEl(a, b, labelA, labelB) {
-  const wrap = el("div", "pair"), l = el("div"), r = el("div");
+  const below = tiny(a) || (b && tiny(b)), wrap = el("div", below ? "pair below" : "pair"), l = el("div"), r = el("div");
   l.append(el("p", "label", labelA), gridEl(a));
   r.append(el("p", "label", labelB), b ? gridEl(b) : document.createTextNode("?"));
-  wrap.append(l, el("span", "arrow", "→"), r);
+  wrap.append(l, el("span", "arrow", below ? "↓" : "→"), r);
   return wrap;
 }
 function showTask(t) {
@@ -191,8 +194,10 @@ function picName(p) {
   const path = p.picture || p.value;
   return path.length ? `“${path.map(stepName).join(", then ")}”` : "the input";
 }
+/* Some pictures hold numbers (a count, a distance, a position) instead of colours. */
+const NUMBERED = /^(number |paint |steps to |king steps |filled (neighbours|corners|in )|is (mirrored|flipped|square)$|(row|column)( parity)?( from (bottom|right))?$|(row|column|diagonal) mod |checkerboard$|ring( parity)?$|(main|other) diagonal$|equal neighbours$|full(est)? (row|column)$|row and column filled$|blocked sides$)/;
 function ruleText(rule) {
-  const value = (pic, x) => (pic.value || /^(number|paint|steps|king|count|window|filled|equal|row|column|checker|ring)/.test((pic.picture || []).slice(-1)[0] || "")) ? x : WORDS[x];
+  const value = (pic, x) => NUMBERED.test((pic.picture || pic.value || []).slice(-1)[0] || "") ? `marked ${x} (drawn ${WORDS[x]})` : WORDS[x];
   if (rule.kind === "map") return [`Take ${picName(rule.of[0])} and change its colours: ${rule.table.map(([x, y]) => `${value(rule.of[0], x)} becomes ${WORDS[y]}`).join(", ")}.`];
   if (rule.kind === "table") return [`Lay ${picName(rule.of[0])} over ${picName(rule.of[1])} and look up each cell in a table of ${rule.table.length} combinations.`];
   if (!rule.cases.length) return [`The answer is ${picName(rule.else)}.`];
