@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://garrettc123.github.io/assets/garcar-acquisition-card.png">
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="/acquisition.css">
+<script type="module" src="/came-from.mjs"></script>
 </head>
 <body class="acquisition-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -82,6 +83,9 @@
       "",
       "I have not attached any customer records or credentials. Please confirm scope and any secure transfer arrangements if additional information is needed."
     ];
+    // /came-from.mjs names the ad or tagged link behind this visit, e.g. "Came from: google / spring".
+    const cameFrom = window.garcarCameFrom;
+    if (typeof cameFrom === "string" && /^Came from: [^\r\n]{1,200}$/.test(cameFrom)) lines.push("", cameFrom);
     const subject = "Garcar free diagnostic request";
     window.location.href = "mailto:gwc2780@gmail.com?subject=" +
       encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));

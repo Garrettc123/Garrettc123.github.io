@@ -42,3 +42,28 @@ test('draft creation, invalidation and clipboard fallback do not open email auto
   assert.equal(elements['draft-output'].hidden,true);
   assert.equal(elements['draft-text'].value,'');
 });
+test('a Came-from line from /came-from.mjs ends the draft and its email link',()=>{
+  const line='Came from: google / dfw-diagnostic';
+  const {message,href}=composeInquiry({...sample,cameFrom:line});
+  assert.ok(message.endsWith('Please contact me to discuss scope and next steps.\n\n'+line));
+  assert.equal(new URL(href).searchParams.get('body'),message);
+});
+test('anything that is not a single Came-from line is left out',()=>{
+  for(const cameFrom of [undefined,'',42,'google / spring','Came from: google\nBcc: x','Came from: '+'x'.repeat(201)]){
+    const {message}=composeInquiry({...sample,cameFrom});
+    assert.doesNotMatch(message,/Came from/,String(cameFrom));
+    assert.ok(message.endsWith('Please contact me to discuss scope and next steps.'));
+  }
+});
+test('the page passes the visit\'s Came-from line into the draft and the email link',()=>{
+  const js=readFileSync(new URL('../diagnostic-intake.mjs',import.meta.url),'utf8').replace(/^export /gm,'');
+  const elements={};
+  for(const id of ['diagnostic-request','draft-output','draft-text','status','business','industry','workflow','details','open-email','copy-draft']){
+    elements[id]={value:sample[id]??'',hidden:id==='draft-output',handlers:{},addEventListener(name,fn){this.handlers[name]=fn},reportValidity(){return true},setCustomValidity(){},focus(){},select(){}};
+  }
+  const line='Came from: tiktok ads (no campaign tag)';
+  runInNewContext(js,{document:{getElementById:id=>elements[id]},navigator:{},encodeURIComponent,garcarCameFrom:line});
+  elements['diagnostic-request'].handlers.submit({preventDefault(){}});
+  assert.ok(elements['draft-text'].value.endsWith('\n\n'+line));
+  assert.ok(new URL(elements['open-email'].href).searchParams.get('body').endsWith('\n\n'+line));
+});

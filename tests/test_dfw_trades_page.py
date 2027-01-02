@@ -33,7 +33,13 @@ class SalesPageContract(unittest.TestCase):
 
     def test_inline_script_is_present_once(self):
         self.assertEqual(len(re.findall(r"<script>", self.content)), 1)
-        self.assertEqual(len(re.findall(r"</script>", self.content)), 1)
+        # Besides the inline composer, the page loads only the shared Came-from module.
+        self.assertEqual(re.findall(r'<script[^>]*\bsrc="([^"]+)"', self.content), ["/came-from.mjs"])
+        self.assertEqual(len(re.findall(r"</script>", self.content)), 2)
+
+    def test_composer_adds_the_came_from_line(self):
+        self.assertIn("window.garcarCameFrom", self.content)
+        self.assertIn('lines.push("", cameFrom)', self.content)
 
 if __name__ == "__main__":
     unittest.main()
